@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-title" content="행정사 420">
+<title>2027 제15회 일반행정사 420 학습마스터 — iPad Studio v6</title>
+<style>
+  :root, [data-theme="paper"] {
+    --bg: #F6F4EF;
+    --sidebar-bg: #16263E;
+    --sidebar-text: #E2E8F0;
+    --sidebar-muted: #94A3B8;
+    --sidebar-hover: rgba(255,255,255,0.09);
+    --sidebar-active: #C8963E;
+    --card: #FFFFFF;
+    --card-soft: #FAF8F5;
+    --border: #E5E0D5;
+    --text: #1A2433;
+    --muted: #5C6B7A;
+    --navy: #16263E;
+    --gold: #C8963E;
+    --gold-bg: #FDF6E7;
+    --green: #15803D;
+    --green-bg: #E8F7EE;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --red: #B91C1C;
+    --red-bg: #FEE2E2;
+    --blue: #1D4ED8;
+    --blue-bg: #EFF6FF;
+    --purple: #6D28D9;
+    --purple-bg: #F5F3FF;
+    --teal: #0F766E;
+    --teal-bg: #CCFBF1;
+    --shadow: 0 2px 8px rgba(22, 38, 62, 0.05);
+    --radius: 13px;
+  }
+  [data-theme="white"] {
+    --bg: #F3F5F8;
+    --sidebar-bg: #0F1E36;
+    --card: #FFFFFF;
+    --card-soft: #F8FAFC;
+    --border: #DCE3EC;
+    --text: #0F172A;
+    --muted: #64748B;
+  }
+  [data-theme="dark"] {
+    --bg: #0D131F;
+    --sidebar-bg: #080C14;
+    --sidebar-text: #E2E8F0;
+    --sidebar-muted: #64748B;
+    --sidebar-hover: rgba(255,255,255,0.08);
+    --sidebar-active: #D9A441;
+    --card: #151E2E;
+    --card-soft: #1B263B;
+    --border: #26334D;
+    --text: #E8EEF7;
+    --muted: #94A3B8;
+    --navy: #3B82F6;
+    --gold: #E5B454;
+    --gold-bg: rgba(229,180,84,0.14);
+    --green: #4ADE80;
+    --green-bg: rgba(74,222,128,0.14);
+    --amber: #FBBF24;
+    --amber-bg: rgba(251,191,36,0.14);
+    --red: #F87171;
+    --red-bg: rgba(248,113,113,0.14);
+    --blue: #60A5FA;
+    --blue-bg: rgba(96,165,250,0.14);
+    --purple: #C084FC;
+    --purple-bg: rgba(192,132,252,0.14);
+    --teal: #2DD4BF;
+    --teal-bg: rgba(45,212,191,0.14);
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Prevent iPad Safari top-edge translucent blur */
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Left Fixed Sidebar — Strictly No Scroll */
+  .sidebar {
+    width: 256px;
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 10px 11px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    height: 100%;
+    overflow: hidden;
+  }
+  .side-top-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .brand-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .brand-title { margin: 0; font-size: 0.96rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 0.63rem; font-weight: 700; color: var(--sidebar-active); letter-spacing: 0.04em; }
+
+  .dday-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .dday-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 7px;
+    padding: 3px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dday-lbl { font-size: 0.67rem; color: var(--sidebar-muted); font-weight: 600; }
+  .dday-num { font-size: 0.82rem; font-weight: 800; color: #fff; }
+
+  /* Main Mode Switcher (Topics / Progress / Mock Exams) */
+  .view-seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: rgba(255,255,255,0.08);
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .view-pill {
+    background: transparent;
+    color: #CBD5E1;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .view-pill.active {
+    background: #10B981;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  /* Compact Sidebar Timer */
+  .side-timer {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 9px;
+    padding: 7px 8px;
+  }
+  .side-timer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .timer-clock { font-size: 1.18rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+  .timer-clock.urgent { color: #FCA5A5; }
+  .timer-mini-btns { display: flex; gap: 4px; }
+  .t-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .t-btn.go { background: var(--sidebar-active); color: #101828; }
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .preset-btn {
+    background: rgba(255,255,255,0.07);
+    color: #CBD5E1;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 5px;
+    padding: 2px 2px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .stage-seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    background: rgba(255,255,255,0.06);
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .stage-pill {
+    background: transparent;
+    color: #CBD5E1;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .stage-pill.active { background: var(--sidebar-active); color: #101828; font-weight: 800; }
+
+  .nav-block { display: flex; flex-direction: column; gap: 2px; }
+  .nav-sec-title { font-size: 0.65rem; font-weight: 700; color: var(--sidebar-muted); padding: 1px 4px; }
+  .nav-list { display: flex; flex-direction: column; gap: 2px; }
+  .nav-item {
+    width: 100%;
+    background: transparent;
+    color: var(--sidebar-text);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); }
+  .nav-item.active { background: var(--sidebar-active); color: #101828; font-weight: 800; }
+  .nav-count {
+    font-size: 0.67rem;
+    padding: 1px 5px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.12);
+    color: #E2E8F0;
+    font-weight: 700;
+  }
+  .nav-item.active .nav-count { background: rgba(16,24,40,0.18); color: #101828; }
+
+  .side-footer {
+    padding-top: 7px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .theme-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .theme-btn {
+    background: rgba(255,255,255,0.08);
+    color: #CBD5E1;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 5px;
+    padding: 4px 2px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .theme-btn.active { background: #fff; color: #0F172A; font-weight: 800; }
+  .sync-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .side-action-btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .side-action-btn.print-go { background: #10B981; border-color: #10B981; color: #fff; width: 100%; padding: 6px; }
+
+  /* Right Independent Scroll Workspace */
+  .workspace {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 22px 56px;
+  }
+  .workspace-inner { max-width: 1080px; margin: 0 auto; width: 100%; }
+
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .top-title-area h2 { margin: 0; font-size: 1.26rem; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
+  .top-title-area p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+  .top-quick-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .q-btn {
+    min-height: 37px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .q-btn.active { background: var(--gold); color: #101828; border-color: var(--gold); }
+  .q-btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .q-btn.green { background: #10B981; color: #fff; border-color: #10B981; }
+
+  .dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+  .stat-val { font-size: 1.24rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+  .stat-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+  .prog-track { height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 7px; }
+  .prog-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.3s ease; }
+
+  .panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 17px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .panel-head h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text); }
+
+  /* Filter & Selection Bar */
+  .filter-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 210px;
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  .search-input:focus { outline: none; border-color: var(--gold); background: var(--card); }
+  .status-select {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .select-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+  .select-left, .select-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn.accent { background: #10B981; color: #fff; border-color: #10B981; }
+  .mini-btn.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .mini-btn.active { background: var(--gold); color: #101828; border-color: var(--gold); }
+
+  .mode-banner {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mode-banner.show { display: flex; }
+
+  /* Topic Cards */
+  .topic-list { display: flex; flex-direction: column; gap: 11px; }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .topic-card.is-new { border-left-color: var(--gold); }
+  .topic-card.status-done { border-left-color: var(--green); }
+  .topic-card.status-review { border-left-color: var(--amber); }
+  .topic-card.is-selected { box-shadow: 0 0 0 2px #10B981; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .card-head-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 240px; }
+  .topic-check { width: 20px; height: 20px; margin-top: 2px; accent-color: #10B981; cursor: pointer; flex-shrink: 0; }
+  .card-title-wrap { flex: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+  .badge {
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--card-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .badge.s1 { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+  .badge.s2 { background: var(--purple-bg); color: var(--purple); border-color: transparent; }
+  .badge.new-tag { background: var(--gold-bg); color: var(--amber); border-color: transparent; }
+  .badge.pass { background: var(--green-bg); color: var(--green); border-color: transparent; }
+  .badge.fail { background: var(--red-bg); color: var(--red); border-color: transparent; }
+  .badge.warn { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+
+  .topic-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .pill-btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.done { background: var(--green-bg); color: var(--green); border-color: transparent; }
+  .pill-btn.review { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+  .pill-btn.weak-on { background: var(--red-bg); color: var(--red); border-color: transparent; }
+  .pill-btn.has-note { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+  .pill-btn.focus-btn { background: var(--navy); color: #fff; border-color: transparent; }
+  .pill-btn.print-one { background: var(--teal-bg); color: var(--teal); border-color: transparent; }
+
+  .desc-box {
+    margin-top: 9px;
+    padding: 10px 12px;
+    background: var(--card-soft);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .desc-box.masked {
+    background: #1E293B;
+    color: #CBD5E1;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    font-weight: 700;
+    padding: 13px;
+    border-color: #334155;
+  }
+
+  .notes-preview { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 7px; }
+  .note-chip-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; }
+  .note-chip-box.full-row { grid-column: 1 / -1; }
+  .note-chip-label { display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; }
+  .lbl-acronym { background: var(--amber-bg); color: var(--amber); }
+  .lbl-keywords { background: var(--blue-bg); color: var(--blue); }
+  .lbl-outline { background: var(--green-bg); color: var(--green); }
+  .lbl-precedent { background: var(--purple-bg); color: var(--purple); }
+  .lbl-study { background: var(--teal-bg); color: var(--teal); }
+  .lbl-memo { background: var(--border); color: var(--text); }
+  .note-chip-val { white-space: pre-wrap; color: var(--text); line-height: 1.5; }
+
+  .memo-editor {
+    margin-top: 10px;
+    padding: 13px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: none;
+  }
+  .memo-editor.open { display: block; }
+  .memo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .memo-field { display: flex; flex-direction: column; gap: 4px; }
+  .memo-field.full { grid-column: 1 / -1; }
+  .memo-field label { font-size: 0.77rem; font-weight: 700; color: var(--muted); }
+  .memo-field input, .memo-field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--card);
+    line-height: 1.55;
+  }
+  .memo-field input:focus, .memo-field textarea:focus { outline: none; border-color: var(--gold); }
+  .memo-field textarea { min-height: 74px; resize: vertical; }
+  .memo-field textarea.study-tall { min-height: 145px; }
+  .memo-editor-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.77rem; color: var(--muted); }
+
+  /* Progress View Styles */
+  .routine-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .routine-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .routine-item.checked { background: var(--green-bg); border-color: transparent; color: var(--green); text-decoration: line-through; }
+  .routine-item input { width: 19px; height: 19px; accent-color: var(--green); }
+
+  .streak-strip {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .day-dot {
+    border-radius: 7px;
+    padding: 6px 2px;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .day-dot.lv1 { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+  .day-dot.lv2 { background: #16A34A; color: #fff; border-color: #16A34A; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .data-table th, .data-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .data-table th { background: var(--card-soft); color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+  .data-table td.left { text-align: left; font-weight: 700; }
+  .data-table tr.clickable:hover { background: var(--card-soft); cursor: pointer; }
+
+  /* Mock Exam View Styles */
+  .sub-tab-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .sub-tab {
+    padding: 8px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sub-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .mock-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mock-sub-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .mock-sub-card.warn-card { border-color: var(--red); background: var(--red-bg); }
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 6px 0;
+  }
+
+  .mock-round-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .mock-round-card.st-pass { border-left-color: var(--green); }
+  .mock-round-card.st-fail { border-left-color: var(--red); }
+  .mock-round-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mock-scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .score-box {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .score-box label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+  .score-box input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .score-box input.low-score { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+
+  .mock-notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mock-notes-grid textarea {
+    width: 100%;
+    min-height: 62px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    resize: vertical;
+  }
+  .mock-notes-grid label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 16, 28, 0.62);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    max-width: 560px;
+    width: 100%;
+    padding: 20px 22px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .focus-box { max-width: 860px; padding: 22px 26px; }
+  .focus-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .focus-title { margin: 4px 0 0; font-size: 1.24rem; font-weight: 800; color: var(--text); }
+  .focus-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); gap: 10px; }
+
+  .opt-group { margin-bottom: 13px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+  .opt-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; }
+  .radio-row, .check-grid { display: flex; flex-wrap: wrap; gap: 9px 14px; font-size: 0.85rem; }
+  .radio-row label, .check-grid label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 880px) {
+    html, body { overflow: auto; height: auto; }
+    .app-shell { flex-direction: column; height: auto; overflow: visible; }
+    .sidebar { width: 100%; height: auto; overflow: visible; padding: 12px; }
+    .nav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px; }
+    .workspace { height: auto; overflow: visible; padding: 14px 12px 48px; }
+    .dash-grid { grid-template-columns: repeat(2, 1fr); }
+    .mock-notes-grid { grid-template-columns: 1fr; }
+    .streak-strip { grid-template-columns: repeat(7, 1fr); }
+  }
+
+  /* Print Styles */
+  #printArea { display: none; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; font-size: 9pt; }
+    .app-shell, .modal-backdrop { display: none !important; }
+    #printArea { display: block !important; }
+    .print-header {
+      border-bottom: 2px solid #16263E;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .print-header h1 { margin: 0; font-size: 13.5pt; color: #16263E; }
+    .print-header .p-meta { font-size: 8.2pt; color: #475569; }
+    .p-card {
+      border: 1px solid #94A3B8;
+      border-left: 3.5px solid #16263E;
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    .p-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .p-card-title { font-size: 10pt; font-weight: 700; color: #0F172A; }
+    .p-card-tag { font-size: 7.6pt; color: #475569; font-weight: 600; }
+    .p-desc { font-size: 8.5pt; color: #334155; margin-bottom: 6px; background: #F8FAFC; padding: 5px 7px; border-radius: 4px; }
+    .p-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 8px; }
+    .p-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .p-table tr.allow-break { break-inside: auto; page-break-inside: auto; }
+    .p-table th, .p-table td { border: 1px solid #CBD5E1; padding: 5px 7px; vertical-align: top; text-align: left; }
+    .p-table th { width: 17%; background: #F1F5F9; color: #1E293B; font-weight: 700; }
+    .p-table td { white-space: pre-wrap; color: #0F172A; line-height: 1.48; }
+    .p-center-tbl th, .p-center-tbl td { text-align: center; width: auto; }
+    .p-center-tbl td.left { text-align: left; }
+    .p-blank-line { height: 22px; }
+    .p-blank-tall { height: 52px; }
+    .p-blank-study { height: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Fixed Sidebar (No Scroll) -->
+  <aside class="sidebar">
+    <div class="side-top-group">
+      <div class="brand-box">
+        <div>
+          <div class="brand-sub">2027 15TH ADMIN EXAM</div>
+          <h1 class="brand-title">일반행정사 420</h1>
+        </div>
+      </div>
+
+      <div class="dday-row">
+        <div class="dday-card"><span class="dday-lbl">1차</span><span class="dday-num" id="dday1">D-000</span></div>
+        <div class="dday-card"><span class="dday-lbl">2차</span><span class="dday-num" id="dday2">D-000</span></div>
+      </div>
+
+      <!-- Main Mode Switcher -->
+      <div class="view-seg">
+        <button class="view-pill active" id="vbtn_topics" onclick="switchView('topics')">420 주제</button>
+        <button class="view-pill" id="vbtn_progress" onclick="switchView('progress')">학습현황</button>
+        <button class="view-pill" id="vbtn_mock" onclick="switchView('mock')">모의고사</button>
+      </div>
+
+      <div class="side-timer">
+        <div class="side-timer-top">
+          <div class="timer-clock" id="timerDisplay">03:00</div>
+          <div class="timer-mini-btns">
+            <button class="t-btn go" id="btnTimerStart" onclick="toggleTimer()">시작</button>
+            <button class="t-btn" onclick="resetTimer()">리셋</button>
+          </div>
+        </div>
+        <div class="preset-grid">
+          <button class="preset-btn" onclick="setTimer(3)">3분</button>
+          <button class="preset-btn" onclick="setTimer(8)">8분</button>
+          <button class="preset-btn" onclick="setTimer(25)">25분</button>
+          <button class="preset-btn" onclick="setTimer(50)">50분</button>
+        </div>
+      </div>
+
+      <div class="stage-seg" id="stageSeg"></div>
+
+      <div class="nav-block">
+        <div class="nav-sec-title">제1차 과목 (180)</div>
+        <div class="nav-list" id="navS1"></div>
+      </div>
+
+      <div class="nav-block">
+        <div class="nav-sec-title">제2차 과목 (240)</div>
+        <div class="nav-list" id="navS2"></div>
+      </div>
+    </div>
+
+    <div class="side-footer">
+      <div class="theme-bar">
+        <button class="theme-btn active" id="th_paper" onclick="setTheme('paper')">서재지</button>
+        <button class="theme-btn" id="th_white" onclick="setTheme('white')">화이트</button>
+        <button class="theme-btn" id="th_dark" onclick="setTheme('dark')">다크</button>
+      </div>
+      <button class="side-action-btn print-go" onclick="openPrintModal()">A4 출력 설정 (개별·선택·전체)</button>
+      <div class="sync-row">
+        <button class="side-action-btn" onclick="exportJSON()">JSON 백업</button>
+        <label class="side-action-btn" for="importFile">JSON 복원</label>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Independent Scroll Workspace -->
+  <main class="workspace">
+    <div class="workspace-inner">
+
+      <!-- ==================== VIEW 1: 420 TOPICS ==================== -->
+      <div class="view-panel active" id="view_topics">
+        <div class="top-bar">
+          <div class="top-title-area">
+            <h2 id="viewHeading">전체 핵심 주제 (420)</h2>
+            <p>두문자 · 핵심어 · 목차 · 판례 · 공부한 내용 전체를 단권화하고 개별·선택·전체 출력하세요.</p>
+          </div>
+          <div class="top-quick-btns">
+            <button class="q-btn" id="btnMaskToggle" onclick="toggleMaskMode()">백지암기: OFF</button>
+            <button class="q-btn" id="btnDailyToggle" onclick="toggleDailyMode()">데일리 드릴</button>
+            <button class="q-btn primary" onclick="openFocusCurrentFirst()">집중 학습</button>
+          </div>
+        </div>
+
+        <section class="dash-grid" id="dashboard"></section>
+
+        <section class="filter-bar">
+          <input type="text" class="search-input" id="searchInput" placeholder="주제명, 조문, 두문자, 목차, 핵심어, 판례, 공부내용 통합 검색..." oninput="renderList()">
+          <select class="status-select" id="statusFilter" onchange="renderList()">
+            <option value="ALL">전체 상태</option>
+            <option value="memo">공부내용·메모 작성됨</option>
+            <option value="selected">선택된 주제만</option>
+            <option value="weak">취약(★) 표시만</option>
+            <option value="todo">미학습</option>
+            <option value="review">복습필요</option>
+            <option value="done">암기완료</option>
+            <option value="new">필수 보강 주제만 (70)</option>
+          </select>
+          <button class="q-btn" style="min-height:38px; box-shadow:none;" onclick="resetFilters()">초기화</button>
+        </section>
+
+        <section class="select-bar">
+          <div class="select-left">
+            <span id="countInfo" style="font-weight:700; color:var(--text);">표시 중: 420개</span>
+            <span style="color:var(--muted);">|</span>
+            <span id="selectedInfo" style="font-weight:700; color:#10B981;">선택됨: 0개</span>
+            <button class="mini-btn" onclick="selectAllVisible()">현재 목록 전체 선택</button>
+            <button class="mini-btn" onclick="clearSelection()">선택 해제</button>
+          </div>
+          <div class="select-right">
+            <button class="mini-btn accent" onclick="openPrintModal('selected')">선택 출력</button>
+            <button class="mini-btn navy" onclick="openPrintModal('all')">전체(420) 출력</button>
+          </div>
+        </section>
+
+        <div class="mode-banner" id="dailyBanner">
+          <div><strong>오늘의 데일리 드릴</strong> — 1차 과목별 6개(18개) + 2차 과목별 1개(4개), 총 22개 핵심 주제를 미완료·취약 우선으로 추출했습니다.</div>
+          <div style="display:flex; gap:7px;">
+            <button class="mini-btn navy" onclick="generateDailySet(true)">새로 추출</button>
+            <button class="mini-btn" onclick="toggleDailyMode()">전체 목록</button>
+          </div>
+        </div>
+
+        <div class="mode-banner" id="maskBanner">
+          <div><strong>백지 암기 모드</strong> — 주제명만 보고 두문자·목차·핵심어·판례·공부내용을 인출한 뒤 검은 박스를 터치해 확인하세요.</div>
+          <button class="mini-btn" onclick="revealAllMasked()">현재 화면 전체 펼치기</button>
+        </div>
+
+        <section class="topic-list" id="topicList"></section>
+      </div>
+
+      <!-- ==================== VIEW 2: 학습현황 & 일일 체크 ==================== -->
+      <div class="view-panel" id="view_progress">
+        <div class="top-bar">
+          <div class="top-title-area">
+            <h2>학습상황 정밀 확인 및 일일 루틴 체크</h2>
+            <p>과목별 회독·완료율·단권화 현황을 한눈에 파악하고 매일 학습 루틴을 기록합니다.</p>
+          </div>
+          <div class="top-quick-btns">
+            <button class="q-btn green" onclick="printProgressReport()">학습현황 A4 출력</button>
+          </div>
+        </div>
+
+        <section class="dash-grid" id="progDash"></section>
+
+        <!-- 일일 학습 체크리스트 -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>일일 학습 루틴 체크</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="date" id="logDateInput" class="status-select" style="min-height:34px;" onchange="renderProgressView()">
+              <span class="badge pass" id="streakBadge">연속 0일</span>
+            </div>
+          </div>
+          <div class="routine-list" id="routineList"></div>
+          <div class="memo-field full">
+            <label>오늘의 학습 성찰 · 내일 보완 메모</label>
+            <textarea id="dailyMemoInput" style="min-height:60px;" placeholder="오늘 공부하며 막힌 쟁점이나 내일 오전에 바로 복습할 내용을 기록하세요..." oninput="saveDailyMemo(this.value)"></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">최근 14일 학습 달성 기록</div>
+            <div class="streak-strip" id="streakStrip"></div>
+          </div>
+        </section>
+
+        <!-- 과목별 진도 분석표 -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>7개 과목별 정밀 학습 현황 (과목 클릭 시 바로 이동)</h3>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="subjectProgTable"></table>
+          </div>
+        </section>
+
+        <!-- 취약 및 복습필요 집중 점검 -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>취약(★) · 복습필요 집중 관리 주제</h3>
+            <button class="mini-btn accent" onclick="openPrintModal('weak')">취약 주제만 A4 출력</button>
+          </div>
+          <div id="weakSummaryList"></div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW 3: 12회차 모의고사 관리 ==================== -->
+      <div class="view-panel" id="view_mock">
+        <div class="top-bar">
+          <div class="top-title-area">
+            <h2>12회차 실전 예상 모의고사 성적 및 보완사항 관리</h2>
+            <p>1차·2차 각 12회분 점수를 기록하면 합격/과락 여부, 과목별 취약점, 미보완 과제를 자동 분석합니다.</p>
+          </div>
+          <div class="top-quick-btns">
+            <button class="q-btn green" onclick="printMockReport()">모의고사·보완사항 A4 출력</button>
+          </div>
+        </div>
+
+        <div class="sub-tab-row">
+          <button class="sub-tab active" id="mtab_1" onclick="setMockTab('1차')">제1차 모의고사 (1~12회)</button>
+          <button class="sub-tab" id="mtab_2" onclick="setMockTab('2차')">제2차 모의고사 (1~12회)</button>
+          <button class="sub-tab" id="mtab_actions" onclick="setMockTab('actions')">보완사항 통합 관리</button>
+        </div>
+
+        <section class="dash-grid" id="mockDash"></section>
+
+        <div id="mockMainContent"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Focus Study Modal -->
+<div class="modal-backdrop" id="focusModal" onclick="if(event.target===this) closeFocusModal()">
+  <div class="modal-box focus-box" id="focusContent"></div>
+</div>
+
+<!-- Print Settings Modal -->
+<div class="modal-backdrop" id="printModal" onclick="if(event.target===this) closePrintModal()">
+  <div class="modal-box">
+    <h2 style="margin:0 0 5px; font-size:1.12rem;">A4 단권화 · 공부내용 출력 설정</h2>
+    <p style="margin:0 0 13px; font-size:0.82rem; color:var(--muted);">개별·선택·현재목록·전체(420) 출력과 포함 항목을 자유롭게 지정하세요.</p>
+
+    <div class="opt-group">
+      <div class="opt-title">1. 출력 대상 범위</div>
+      <div class="radio-row">
+        <label id="lblScopeSingle" style="display:none;"><input type="radio" name="pScope" value="single"> 개별 주제 (<span id="pSingleTitle"></span>)</label>
+        <label><input type="radio" name="pScope" value="selected"> 선택된 주제만 (<span id="pCntSelected">0</span>개)</label>
+        <label><input type="radio" name="pScope" value="current" checked> 현재 화면 목록 (<span id="pCntCurrent">0</span>개)</label>
+        <label><input type="radio" name="pScope" value="noted"> 공부내용·메모 작성된 주제만 (<span id="pCntNoted">0</span>개)</label>
+        <label><input type="radio" name="pScope" value="weak"> 취약(★) 주제만 (<span id="pCntWeak">0</span>개)</label>
+        <label><input type="radio" name="pScope" value="all"> 전체 주제 (<span id="pCntAll">420</span>개)</label>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-title">2. 출력에 포함할 항목</div>
+      <div class="check-grid">
+        <label><input type="checkbox" id="chkDesc" checked> 기본 출제 포인트</label>
+        <label><input type="checkbox" id="chkAcronym" checked> 두문자</label>
+        <label><input type="checkbox" id="chkKeywords" checked> 핵심어 · 조문</label>
+        <label><input type="checkbox" id="chkOutline" checked> 목차</label>
+        <label><input type="checkbox" id="chkPrecedent" checked> 판례</label>
+        <label><input type="checkbox" id="chkStudy" checked> 공부한 내용 (전체 정리)</label>
+        <label><input type="checkbox" id="chkMemo" checked> 기타 메모</label>
+      </div>
+    </div>
+
+    <div class="opt-group" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
+      <div class="opt-title">3. 수기 필기용 워크시트 옵션</div>
+      <div class="check-grid">
+        <label><input type="checkbox" id="chkBlankSlots"> 내용이 비어 있는 항목도 빈 칸으로 출력 (손글씨 암기·백지 목차 훈련용)</label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="q-btn" onclick="closePrintModal()">취소</button>
+      <button class="q-btn green" onclick="executePrint()">A4 인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Print Container -->
+<div id="printArea"></div>
+
+<script>
+const TOPICS = [{"id": "S1_1_01", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 1, "title": "민법의 법원(제1조)", "desc": "관습법과 사실인 관습의 구별, 법원의 직권조사 여부 및 종중 구성원 판례.", "isNew": false}, {"id": "S1_1_02", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 2, "title": "신의성실의 원칙", "desc": "파생원칙(사정변경·실효·모순행위금지)과 권리남용의 객관적·주관적 요건.", "isNew": false}, {"id": "S1_1_03", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 3, "title": "태아의 권리능력", "desc": "개별적 보호주의(불법행위·상속·유증·인지)와 정지조건설(판례)의 효과.", "isNew": false}, {"id": "S1_1_04", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 4, "title": "동시사망의 추정(제30조)", "desc": "추정 효력, 반증에 의한 번복 가능성, 대습상속 인정 여부.", "isNew": false}, {"id": "S1_1_05", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 5, "title": "미성년자의 행위능력", "desc": "법정대리인 동의 없는 행위의 취소, 처분허락 재산·영업허락의 효력.", "isNew": false}, {"id": "S1_1_06", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 6, "title": "피성년후견인", "desc": "가정법원의 심판 요건, 취소할 수 없는 행위(일용품 구입 등), 후견인 동의권 부존재.", "isNew": false}, {"id": "S1_1_07", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 7, "title": "피한정후견인·피특정후견인", "desc": "피한정후견인의 동의 필요 행위, 피특정후견인의 행위능력 유지 및 후견계약.", "isNew": false}, {"id": "S1_1_08", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 8, "title": "제한능력자 상대방의 보호", "desc": "최고권(1개월 이상 유예기간, 확답 간주 효과), 철회권·거절권, 속임수(사술) 배제.", "isNew": false}, {"id": "S1_1_09", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 9, "title": "부재자 재산관리", "desc": "법원 선임 관리인의 권한범위(제118조)와 초과행위 시 법원 허가(장래·사후 허가).", "isNew": false}, {"id": "S1_1_10", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 10, "title": "실종선고 요건과 효과", "desc": "보통실종(5년)·특별실종(1년), 실종기간 만료 시 사망 간주 및 적용 범위(종래 주소 중심).", "isNew": false}, {"id": "S1_1_11", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 11, "title": "실종선고의 취소", "desc": "취소의 소급효, 선의의 행위 효력 유지(제29조 제1항 단서), 현존이익 반환 범위.", "isNew": false}, {"id": "S1_1_12", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 12, "title": "권리능력 없는 사단(비법인사단)", "desc": "총유 재산의 관리·처분(사원총회 결의 필수), 대표권 제한의 효력.", "isNew": false}, {"id": "S1_1_13", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 13, "title": "재단법인 설립과 출연재산 귀속시기", "desc": "생전처분(제48조 제1항)과 등기(제186조)의 관계에 관한 대법원 판례.", "isNew": false}, {"id": "S1_1_14", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 14, "title": "법인의 권리능력·행위능력", "desc": "정관상 목적의 범위(직접·간접 필요 행위), 법인격 부인론.", "isNew": false}, {"id": "S1_1_15", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 15, "title": "법인의 불법행위능력(제35조)", "desc": "대표기관의 직무관련성(외형표준설), 상대방 악의·중과실 배제, 사용자책임과의 관계.", "isNew": false}, {"id": "S1_1_16", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 16, "title": "이사의 대표권 제한과 이익상반행위", "desc": "정관 기재 및 등기 요건(제60조), 특별대리인 선임(제64조).", "isNew": false}, {"id": "S1_1_17", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 17, "title": "임시이사와 직무대행자", "desc": "임시이사의 권한(정식이사와 동일), 가처분 직무대행자의 통상사무 제한.", "isNew": false}, {"id": "S1_1_18", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "서론·권리주체·법인", "num": 18, "title": "법인의 해산·청산 및 사원총회", "desc": "청산법인의 권리능력 범위, 결의방법(제75조), 잔여재산 귀속(제80조).", "isNew": false}, {"id": "S1_1_19", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 19, "title": "부동산과 동산", "desc": "토지 정착물(건물·명인방법 수목·농작물), 토지와 건물의 별개 부동산 취급.", "isNew": false}, {"id": "S1_1_20", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 20, "title": "주물과 종물(제100조)", "desc": "종물의 4가지 요건, 종물 이론의 권리 유추적용, 저당권 효력의 범위.", "isNew": false}, {"id": "S1_1_21", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 21, "title": "원물과 과실(제101조·제102조)", "desc": "천연과실(분리 시 수취권자)과 법정과실(일수 비율)의 귀속.", "isNew": false}, {"id": "S1_1_22", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 22, "title": "법률행위의 목적(확정·가능·적법·타당성)", "desc": "원시적 불능과 후발적 불능, 강행법규(효력규정 vs 단속규정).", "isNew": false}, {"id": "S1_1_23", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 23, "title": "반사회질서 법률행위(제103조)", "desc": "이중매매 적극가담(절대적 무효, 채권자대위권 행사 가능·취소권 불가), 불법조건.", "isNew": false}, {"id": "S1_1_24", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 24, "title": "불공정한 법률행위(제104조)", "desc": "궁박·경솔·무경험의 판단기준(대리인 vs 본인), 무상행위·경매 적용 배제, 무효행위 전환.", "isNew": false}, {"id": "S1_1_25", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 25, "title": "법률행위의 해석", "desc": "자연적 해석(오표시 무해의 원칙), 규범적 해석, 보충적 해석.", "isNew": false}, {"id": "S1_1_26", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 26, "title": "비진의표시(제107조)", "desc": "진의의 의미, 원칙적 유효·예외적 무효(상대방 악의/과실), 사직서 제출·대출명의 대여 판례.", "isNew": false}, {"id": "S1_1_27", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 27, "title": "통정허위표시(제108조)", "desc": "가장행위의 무효와 선의의 제3자 보호(제3자 해당 여부 판례: 파산관재인·가압류채권자 등).", "isNew": false}, {"id": "S1_1_28", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 28, "title": "착오로 인한 의사표시(제109조)", "desc": "중요부분의 착오, 동기의 착오(표시·유발), 중대한 과실(상대방 입증), 화해계약 적용 제한.", "isNew": false}, {"id": "S1_1_29", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 29, "title": "사기·강박에 의한 의사표시(제110조)", "desc": "위법성 요건, 제3자의 사기·강박(상대방 악의/과실), 취소의 제3자 대항 불가.", "isNew": false}, {"id": "S1_1_30", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 30, "title": "의사표시의 효력발생(제111조)", "desc": "도달주의 원칙, 발신 후 사망·제한능력 영향 없음, 수령무능력자(제112조), 공시송달.", "isNew": false}, {"id": "S1_1_31", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 31, "title": "법률행위의 대리 총설", "desc": "현명주의(제114조·제115조), 대리행위의 하자 판단기준(대리인 표준, 특정 지시 예외).", "isNew": false}, {"id": "S1_1_32", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "물건·법률행위·의사표시", "num": 32, "title": "대리권의 범위와 제한", "desc": "권한 불명 시 보존·이용·개량행위(제118조), 자기계약·쌍방대리 금지, 대리권 남용(제107조 유추).", "isNew": false}, {"id": "S1_1_33", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 33, "title": "복대리(제120조~제123조)", "desc": "임의대리인의 복임권 제한과 선임·감독책임, 법정대리인의 무과실책임, 복대리인의 지위.", "isNew": false}, {"id": "S1_1_34", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 34, "title": "대리권의 소멸사유(제127조·제128조)", "desc": "공통 소멸사유(본인 사망, 대리인 사망·성년후견개시·파산) 및 수권행위 철회.", "isNew": false}, {"id": "S1_1_35", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 35, "title": "표현대리 총설 및 제125조(수여표시)", "desc": "대리권 수여표시의 의미(명의대여), 상대방의 선의·무과실(상대방 아닌 본인 측 주장).", "isNew": false}, {"id": "S1_1_36", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 36, "title": "권한을 넘은 표현대리(제126조)", "desc": "기본대리권의 범위(공법상 대리권·일상가사대리권 포함 여부), 정당한 이유의 판단시점.", "isNew": false}, {"id": "S1_1_37", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 37, "title": "대리권 소멸 후 표현대리(제129조)", "desc": "제126조와의 결합 적용, 복대리인 선임 시 적용 여부.", "isNew": false}, {"id": "S1_1_38", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 38, "title": "협의의 무권대리(계약)", "desc": "본인의 추인권(소급효·일부추인 불가), 상대방의 최고권·철회권, 무권대리인의 책임(제135조).", "isNew": false}, {"id": "S1_1_39", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 39, "title": "무권대리인의 단독행위(제136조)와 상속", "desc": "본인 단독상속 시 신의칙상 추인거절 불가, 무권대리인 단독상속 시 지위.", "isNew": false}, {"id": "S1_1_40", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 40, "title": "법률행위의 무효", "desc": "일부무효의 법리(제137조), 무효행위의 전환(제138조), 무효행위의 추인(제139조, 비소급효).", "isNew": false}, {"id": "S1_1_41", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 41, "title": "유동적 무효", "desc": "토지거래허가구역 내 매매계약의 효력(협력의무, 계약금 해제, 부당이득반환, 확정적 무효 전환 사유).", "isNew": false}, {"id": "S1_1_42", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 42, "title": "법률행위의 취소", "desc": "취소권자(제140조), 취소의 효과(소급적 무효, 제한능력자 현존이익 반환), 취소할 수 있는 행위의 추인.", "isNew": false}, {"id": "S1_1_43", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 43, "title": "법정추인(제145조)과 취소권의 단기소멸(제146조)", "desc": "6가지 법정추인 사유, 추인 가능일로부터 3년·법률행위일로부터 10년(제척기간).", "isNew": false}, {"id": "S1_1_44", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 44, "title": "조건부 법률행위", "desc": "정지조건·해제조건, 불법·기성·불능조건의 효력(제151조), 조건성취 방해(제150조), 비소급효 원칙.", "isNew": false}, {"id": "S1_1_45", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 45, "title": "기한과 기한의 이익", "desc": "확정기한·불확정기한, 기한의 이익 추정(채무자)과 상실사유(제388조), 상실특약(형성권적 vs 정지조건부).", "isNew": false}, {"id": "S1_1_46", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 46, "title": "기간의 계산(제155조~제161조)", "desc": "초일 불산입 원칙과 예외(오전 0시 시작·연령 계산), 말일이 토요일·공휴일인 경우.", "isNew": false}, {"id": "S1_1_47", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 47, "title": "소멸시효의 대상과 기간", "desc": "채권 10년·단기소멸시효(3년·1년)·판결확정 채권 10년, 소유권·등기청구권(점유 여부)의 시효 대상성.", "isNew": false}, {"id": "S1_1_48", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 48, "title": "소멸시효의 기산점(제166조)", "desc": "확정기한·불확정기한·기한 없는 채권·정지조건부·동시이행항변권 부착 채권의 기산점.", "isNew": false}, {"id": "S1_1_49", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 49, "title": "소멸시효의 중단사유", "desc": "청구(재판상 청구·최고 후 6개월 내 조치), 압류·가압류·가처분, 승인(시효이익 포기와의 구별).", "isNew": false}, {"id": "S1_1_50", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "대리·무효·취소·조건·기한·소멸시효", "num": 50, "title": "소멸시효의 정지와 완성의 효과", "desc": "절대적 소멸설 vs 상대적 소멸설, 원용권자 범위, 시효완성 후 채무승인(시효이익 포기).", "isNew": false}, {"id": "S1_1_51", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 51, "title": "권리의 충돌·경합 및 자력구제", "desc": "물권과 채권의 우선적 효력, 권리의 보호(정당방위·긴급피난·자력구제 요건).", "isNew": true}, {"id": "S1_1_52", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 52, "title": "주소·거소·현재지·가주소(제18조~제21조)", "desc": "실질주의·복수주의·객관주의, 주소의 법률상 효과(변제장소·재판적·상속개시지).", "isNew": true}, {"id": "S1_1_53", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 53, "title": "법인의 정관변경(제42조·제45조·제46조)", "desc": "사단법인 정관변경(총사원 2/3 이상·주무관청 허가), 재단법인 정관변경의 엄격한 제한 및 목적 변경.", "isNew": true}, {"id": "S1_1_54", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 54, "title": "법인의 감사와 이사의 선관주의의무(제57조~제67조)", "desc": "공동대표(제59조), 이사의 선관주의의무(제61조), 임의기관인 감사의 직무와 손해배상책임.", "isNew": true}, {"id": "S1_1_55", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 55, "title": "법률행위의 종류와 성립·효력요건", "desc": "단독행위(상대방 유/무)·계약·합동행위, 처분행위와 의무부담행위, 특별성립·효력요건 구별.", "isNew": true}, {"id": "S1_1_56", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 56, "title": "부동산 이중매매 심화(제103조)", "desc": "제2매수인 적극가담 시 절대적 무효, 선의의 전득자 보호 불가, 제1매수인의 채권자대위권(취소권 불가).", "isNew": true}, {"id": "S1_1_57", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 57, "title": "의사표시 하자의 경합 문제", "desc": "착오와 사기의 경합, 착오와 하자담보책임의 경합, 계약 해제 후 착오취소 가능 여부(판례 긍정).", "isNew": true}, {"id": "S1_1_58", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 58, "title": "표현대리와 협의의 무권대리 상호관계", "desc": "표현대리 주장에 무권대리 주장 미포함(판례), 표현대리 성립 시 과실상계 불가 및 제135조 배제.", "isNew": true}, {"id": "S1_1_59", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 59, "title": "제척기간과 소멸시효의 정밀 비교", "desc": "기산점, 중단·정지 여부, 법원의 직권조사 사항(제척기간) vs 당사자 원용(소멸시효), 형성권 10년.", "isNew": true}, {"id": "S1_1_60", "stage": "1차", "subject": "민법(총칙)", "short": "민법총칙", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 60, "title": "소멸시효의 소급효(제167조)와 시효이익 포기(제184조)", "desc": "시효 완성 전 사전포기 금지, 시효기간 단축·경감 가능(연장·가중 불가), 종속된 권리에 대한 효력(제183조).", "isNew": true}, {"id": "S1_2_01", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 1, "title": "법치행정의 원리", "desc": "법률의 법규창조력, 법률우위의 원칙, 법률유보의 원칙(중요사항유보설·본질성설).", "isNew": false}, {"id": "S1_2_02", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 2, "title": "행정법의 법원", "desc": "성문법원(헌법·법률·조약·명령·자치법규)과 불문법원(행정관습법·판례법·조리).", "isNew": false}, {"id": "S1_2_03", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 3, "title": "비례의 원칙(과잉금지)", "desc": "적합성·필요성·상당성의 3단계 심사, 재량행위 통제의 핵심 기준.", "isNew": false}, {"id": "S1_2_04", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 4, "title": "신뢰보호의 원칙", "desc": "성립요건 5가지(선행조치·보호가치·처리·인과관계·반하는 처분), 행정기본법 제12조 명문화.", "isNew": false}, {"id": "S1_2_05", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 5, "title": "평등의 원칙과 행정의 자기구속의 법리", "desc": "재량준칙의 반복적 시행과 관행 성립, 위법한 관행에 대한 평등원칙 배제.", "isNew": false}, {"id": "S1_2_06", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 6, "title": "부당결부금지의 원칙", "desc": "실질적 관련성 결여(원인적·목적적 관련성), 행정기본법 제13조 및 부관·공급거부 판례.", "isNew": false}, {"id": "S1_2_07", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 7, "title": "행정법의 효력", "desc": "시간적 효력(법령불소급 원칙, 진정·부진정 소급입법), 신청 시 법령 vs 처분 시 법령.", "isNew": false}, {"id": "S1_2_08", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 8, "title": "공법관계와 사법관계의 구별", "desc": "국유재산(행정재산 vs 일반재산), 공무수탁사인, 조달계약·보조금 판례.", "isNew": false}, {"id": "S1_2_09", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 9, "title": "개인적 공권과 무하자재량행사청구권", "desc": "공권 성립 2요건(강행법규·사익보호성), 행정개입청구권 및 재량 영으로의 수축.", "isNew": false}, {"id": "S1_2_10", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 10, "title": "행정법상의 법률요건과 사건", "desc": "공법상 주소·기간·시효(금전채권 5년, 납입고지의 중단효), 공법상 사무관리·부당이득.", "isNew": false}, {"id": "S1_2_11", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 11, "title": "사인의 공법행위(신고)", "desc": "자체완성적 신고 vs 수리를 요하는 신고(건축신고·착공신고·지위승계신고 판례 구별).", "isNew": false}, {"id": "S1_2_12", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 12, "title": "법규명령", "desc": "위임명령(포괄위임금지)·집행명령, 법규명령의 한계와 통제(구체적 규범통제·처분적 법규명령).", "isNew": false}, {"id": "S1_2_13", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 13, "title": "행정규칙", "desc": "법규성 부정 원칙, 법령보충적 행정규칙과 법규명령 형식의 행정규칙(대통령령 vs 부령 판례 태도).", "isNew": false}, {"id": "S1_2_14", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 14, "title": "행정행위의 개념과 특수성", "desc": "처분 개념과의 관계(일원설 vs 이원설), 일반처분(물적 행정행위).", "isNew": false}, {"id": "S1_2_15", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정법 통칙·행정작용 일반", "num": 15, "title": "기속행위와 재량행위", "desc": "구별기준(요건재량·효과재량·종합설), 판단여지 이론, 재량의 일탈·남용 사유.", "isNew": false}, {"id": "S1_2_16", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 16, "title": "명령적 행정행위(하명·허가·면제)", "desc": "허가의 법적 성질(강학상 허가·예외적 승인), 건축허가·영업허가의 대물적 성질과 양도.", "isNew": false}, {"id": "S1_2_17", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 17, "title": "형성적 행정행위(특허·인가·대리)", "desc": "특허의 재량성, 인가의 보충행위성(기본행위 하자 시 인가취소 불가 원칙).", "isNew": false}, {"id": "S1_2_18", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 18, "title": "준법률행위적 행정행위(확인·공증·통지·수리)", "desc": "공정력·처분성 인정 여부(지목변경·건축물대장 직권말소·개별공시지가 판례).", "isNew": false}, {"id": "S1_2_19", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 19, "title": "행정행위의 부관", "desc": "조건·기한·부담·철회권유보·법률효과 일부배제, 부담의 독립쟁송가능성(진정일부취소소송).", "isNew": false}, {"id": "S1_2_20", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 20, "title": "행정행위의 효력(공정력과 선결문제)", "desc": "구성요건적 효력, 민사법원(위법성 확인·국가배상)과 형사법원(무면허·시정명령 위반)의 선결문제.", "isNew": false}, {"id": "S1_2_21", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 21, "title": "행정행위의 하자(무효와 취소)", "desc": "중대·명백설, 위헌법률에 근거한 처분의 효력(원칙적 취소사유, 집행력 배제).", "isNew": false}, {"id": "S1_2_22", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 22, "title": "하자의 치유와 전환", "desc": "치유의 허용범위(절차·형식 하자, 소제기 전까지), 전환의 요건.", "isNew": false}, {"id": "S1_2_23", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 23, "title": "하자의 승계", "desc": "선행처분 불가쟁력 발생 시 승계 요건(단일 법효과 vs 별개 법효과, 표준지공시지가·개별공시지가 판례).", "isNew": false}, {"id": "S1_2_24", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 24, "title": "행정행위의 취소(직권취소)와 철회", "desc": "법적 근거 요부, 수익적 처분의 취소·철회 제한(신뢰보호·이익형량), 제척기간(행정기본법).", "isNew": false}, {"id": "S1_2_25", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 25, "title": "확약과 행정계획", "desc": "확약의 처분성·실효사유, 행정계획의 형량명령 원칙(형량해태·흠결·오형량)과 계획보장청구권.", "isNew": false}, {"id": "S1_2_26", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 26, "title": "공법상 계약과 행정상 사실행위", "desc": "공법상 계약의 특수성(당사자소송), 권력적 사실행위의 처분성(단수조치 등).", "isNew": false}, {"id": "S1_2_27", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 27, "title": "행정지도", "desc": "비권력적 사실행위, 국가배상책임 성립 여부, 행정절차법상 행정지도의 원칙.", "isNew": false}, {"id": "S1_2_28", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 28, "title": "행정절차법 핵심", "desc": "사전통지·의견청취·이유제시, 거부처분의 사전통지 대상 여부(판례 부정), 절차하자의 독자적 위법성.", "isNew": false}, {"id": "S1_2_29", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 29, "title": "정보공개법 핵심", "desc": "비공개대상정보(제9조 제1항), 공개청구권자(모든 국민·외국인 포함), 부분공개 및 불복절차(이의신청·심판·소송).", "isNew": false}, {"id": "S1_2_30", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 30, "title": "개인정보 보호법 핵심", "desc": "개인정보의 수집·이용·제공 요건, 정보주체의 권리(열람·정정·삭제·처리정지), 가명정보.", "isNew": false}, {"id": "S1_2_31", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 31, "title": "행정기본법 핵심 신설 규정", "desc": "처분의 기준(제14조), 자동적 처분(제20조), 제재처분의 제척기간(5년, 제23조), 이의신청·재심사(제36·37조).", "isNew": false}, {"id": "S1_2_32", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "행정행위·기타 행위형식·절차·정보", "num": 32, "title": "행정상 강제집행(대집행)", "desc": "요건(대체적 작위의무), 4단계 절차(계고-통지-실행-비용징수), 명도의무 대집행 불가 판례.", "isNew": false}, {"id": "S1_2_33", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 33, "title": "이행강제금과 직접강제", "desc": "이행강제금의 반복부과 가능성(이중처벌 아님), 일신전속성(사망 시 승계 불가).", "isNew": false}, {"id": "S1_2_34", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 34, "title": "행정상 즉시강제와 행정조사", "desc": "영장주의 적용 여부(절충설), 행정조사기본법상 임의조사 원칙과 위법한 조사의 효과.", "isNew": false}, {"id": "S1_2_35", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 35, "title": "행정벌(행정형벌·행정질서벌)", "desc": "통고처분(처분성 부정), 질서위반행위규제법(고의·과실 요건, 과태료 재판 절차).", "isNew": false}, {"id": "S1_2_36", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 36, "title": "새로운 의무이행확보수단", "desc": "과징금(변형된 과징금 포함), 가산세·가산금, 명단공표, 관허사업제한, 공급거부.", "isNew": false}, {"id": "S1_2_37", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 37, "title": "국가배상법 제2조(공무원 위법행위)", "desc": "직무행위 범위, 고의·과실(객관화), 법령위반(부작위 위법성), 공무원 개인의 배상책임(경과실 면책).", "isNew": false}, {"id": "S1_2_38", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 38, "title": "국가배상법 제5조(영조물 하자)", "desc": "영조물의 개념, 설치·관리의 하자(객관설·안전성 결여), 예산제약·자연재해(불가항력) 항변.", "isNew": false}, {"id": "S1_2_39", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 39, "title": "국가배상책임의 특수문제", "desc": "배상책임자(사무귀속주체 vs 비용부담자·제6조), 이중배상금지(군인 등), 자동차손해배상보장법과의 관계.", "isNew": false}, {"id": "S1_2_40", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 40, "title": "행정상 손실보상", "desc": "특별희생 기준, 정당보상 원칙(생활보상·간접손실보상), 수용유사침해·수용적 침해·희생보상청구권.", "isNew": false}, {"id": "S1_2_41", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 41, "title": "행정심판의 개관과 종류", "desc": "취소심판·무효등확인심판·의무이행심판, 특별행정심판, 행정심판전치주의(필요적 vs 임의적).", "isNew": false}, {"id": "S1_2_42", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 42, "title": "행정심판의 청구와 심리·재결", "desc": "청구기간(90일/180일), 집행정지·임시처분, 재결의 기속력·직접처분·간접강제.", "isNew": false}, {"id": "S1_2_43", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 43, "title": "항고소송의 대상적격(처분성)", "desc": "일반처분, 거부처분(법규상·조리상 신청권), 원처분주의와 재결주의, 변경처분.", "isNew": false}, {"id": "S1_2_44", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 44, "title": "원고적격과 협의의 소익(제12조)", "desc": "법률상 이익(이웃소송·경업자소송·경원자소송), 처분 효력소멸 후 가중제재규정(부령)의 소익.", "isNew": false}, {"id": "S1_2_45", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 45, "title": "피고적격·관할·제소기간", "desc": "행정청(권한 위임·내부위임), 피고경정, 제소기간(90일/1년)과 행정심판 경유 시 특례.", "isNew": false}, {"id": "S1_2_46", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 46, "title": "집행정지(제23조)", "desc": "적극적·소극적 요건, 거부처분에 대한 집행정지 불가(판례), 본안승소가능성 요부.", "isNew": false}, {"id": "S1_2_47", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 47, "title": "항고소송의 심리와 입증책임", "desc": "처분권주의·직권심리주의, 처분사유의 추가·변경(기본적 사실관계의 동일성), 위법성 판단기준시(처분시).", "isNew": false}, {"id": "S1_2_48", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 48, "title": "항고소송의 판결과 효력", "desc": "사정판결(제28조), 기판력, 형성력(제3자효), 기속력(반복금지효·재처분의무·원상회복) 및 간접강제.", "isNew": false}, {"id": "S1_2_49", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 49, "title": "무효등확인소송과 부작위위법확인소송", "desc": "무효등확인소송의 보충성 폐지(판례), 부작위위법확인소송의 심리범위(절차적 심리설).", "isNew": false}, {"id": "S1_2_50", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "실효성 확보·국가배상·손실보상·행정쟁송", "num": 50, "title": "당사자소송과 객관적 소송", "desc": "실질적·형식적 당사자소송(공무원 지위확인·손실보상 증감청구 등), 민중소송·기관소송(법정주의).", "isNew": false}, {"id": "S1_2_51", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 51, "title": "복효적(제3자효) 행정행위의 특수성", "desc": "이중효과적 행정행위(인근 주민·경업자), 쟁송상 원고적격·제3자 소송참가·집행정지·제소기간 쟁점.", "isNew": true}, {"id": "S1_2_52", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 52, "title": "특별권력관계(특별행정법관계)", "desc": "전통적 이론과 수정이론(울레의 기본관계 vs 경영수행관계), 사법심사 인정 범위 및 판례.", "isNew": true}, {"id": "S1_2_53", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 53, "title": "행정법관계의 승계(대물적 허가·제재처분)", "desc": "영업양도·지위승계신고 시 양도인의 법령위반에 따른 제재처분(영업정지·과징금) 효과의 양수인 승계 판례.", "isNew": true}, {"id": "S1_2_54", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 54, "title": "자치입법(조례와 규칙)의 통제", "desc": "조례제정권의 한계(법률유보·우위), 처분적 조례(두밀분교 사건 판례), 조례안 재의요구 및 대법원 제소.", "isNew": true}, {"id": "S1_2_55", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 55, "title": "인·허가 의제제도(행정기본법 제24조~제26조)", "desc": "주된 인허가와 의제 인허가의 관계, 절차집중·실체집중 여부, 부분인허가 의제 거부 시 쟁송 대상.", "isNew": true}, {"id": "S1_2_56", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 56, "title": "행정행위의 철회와 실효 심화", "desc": "철회의 법적 근거 요부·장래효·신뢰보호 제한, 실효사유(대상 소멸·해제조건 성취·종기 도래).", "isNew": true}, {"id": "S1_2_57", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 57, "title": "공법상 결과제거청구권", "desc": "성립요건(공행정작용·위법상태 지속·원상회복 가능성), 국가배상청구권과의 관계 및 과실상계 적용 여부.", "isNew": true}, {"id": "S1_2_58", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 58, "title": "공물의 성립·소멸과 사용관계", "desc": "공용개시·공용폐지, 시효취득 제한(행정재산 불가·일반재산 가능), 공물의 특허사용·허가사용·일반사용.", "isNew": true}, {"id": "S1_2_59", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 59, "title": "공용수용과 재결 불복(토지보상법)", "desc": "사업인정·협의·수용재결·이의재결, 보상금증감청구소송(형식적 당사자소송·제소기간 90일/60일).", "isNew": true}, {"id": "S1_2_60", "stage": "1차", "subject": "행정법", "short": "행정법", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 60, "title": "행정소송의 소송참가·소의 변경·관련청구 병합", "desc": "제3자 소송참가(제16조), 행정청 소송참가(제17조), 소의 종류 변경(제21조), 처분변경에 의한 소의 변경(제22조).", "isNew": true}, {"id": "S1_3_01", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 1, "title": "행정의 개념과 특성", "desc": "행정관리설·통치기능설·행정행태설·발전기능설, 정치와 행정의 관계(일원론·이원론).", "isNew": false}, {"id": "S1_3_02", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 2, "title": "행정국가와 현대 행정의 기능", "desc": "큰 정부 vs 작은 정부, 정부규제(경제적·사회적 규제, 포지티브 vs 네거티브 규제)와 규제포획이론.", "isNew": false}, {"id": "S1_3_03", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 3, "title": "시장실패와 정부실패", "desc": "시장실패 요인(공공재·외부효과·독과점·정보비대칭)과 정부실패 요인(내부성·파생적 외부효과·X-비효율성).", "isNew": false}, {"id": "S1_3_04", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 4, "title": "공공재와 서비스 유형(사바스·오스트롬)", "desc": "경합성과 배제성 기준(순수공공재·요금재·공유재·시장재), 공유지의 비극.", "isNew": false}, {"id": "S1_3_05", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 5, "title": "행정의 본질적·수단적 가치", "desc": "공익(실체설 vs 과정설), 형평성(롤스의 정의론), 능률성·효과성·가외성·민주성·합법성.", "isNew": false}, {"id": "S1_3_06", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 6, "title": "고전적·신고전적 행정학", "desc": "과학적 관리론(테일러)·행정관리론(귤릭 POSDCoRB) vs 인간관계론(호손실험).", "isNew": false}, {"id": "S1_3_07", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 7, "title": "행태론과 생태론·비교행정론", "desc": "사이먼의 논리실증주의(사실과 가치 분리), 리그스의 프리즘적 사회(살라모형).", "isNew": false}, {"id": "S1_3_08", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 8, "title": "체제론과 신행정학", "desc": "이스턴의 투입-전환-산출-환류, 신행정학(미노브룩 회의, 사회적 형평성·고객지향성).", "isNew": false}, {"id": "S1_3_09", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 9, "title": "공공선택론과 신제도주의", "desc": "오스트롬의 민주행정 패러다임, 티부 모형(발로 하는 투표), 합리적 선택·역사적·사회학적 신제도주의.", "isNew": false}, {"id": "S1_3_10", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 10, "title": "신공공관리론(NPM)", "desc": "시장주의·신관리주의, 민영화·민간위탁·책임운영기관·성과관리, 노 젓기보다 방향 잡기.", "isNew": false}, {"id": "S1_3_11", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 11, "title": "뉴거버넌스(협치)와 신공공서비스론(NPS)", "desc": "네트워크 협력, 덴하르트의 NPS(고객이 아닌 시민, 방향 잡기보다 봉사하기).", "isNew": false}, {"id": "S1_3_12", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "행정학 총론·행정사상", "num": 12, "title": "탈신공공관리론(Post-NPM)과 공공가치관리(PVM)", "desc": "총체적 정부(Joined-up Government), 무어의 전략적 삼각형(공공가치·정당성·운영역량).", "isNew": false}, {"id": "S1_3_13", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 13, "title": "정책의 유형(로위·알몬드·윌슨)", "desc": "배분·규제·재분배·구성정책, 윌슨의 비용·편익 분포에 따른 4가지 규제정치모형.", "isNew": false}, {"id": "S1_3_14", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 14, "title": "정책의제설정(아젠다)", "desc": "외부주도형·동원형·내부접근형(코브와 엘더), 무의사결정론(바크라흐와 바라츠), 킹던의 정책흐름모형.", "isNew": false}, {"id": "S1_3_15", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 15, "title": "정책결정모형(개인·조직)", "desc": "합리모형, 만족모형(제한된 합리성), 점증모형(린드블롬), 혼합주사모형(에치오니), 최적모형(드로어).", "isNew": false}, {"id": "S1_3_16", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 16, "title": "집단적 정책결정모형", "desc": "쓰레기통 모형(코엔·마치·올슨), 엘리슨 모형(합리적 행위자·조직과정·관료정치), 공공선택모형.", "isNew": false}, {"id": "S1_3_17", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 17, "title": "정책분석과 미래예측 기법", "desc": "비용편익분석(B/C, NPV, IRR, 할인율), 델파이 기법, 교차영향분석, 브레인스토밍.", "isNew": false}, {"id": "S1_3_18", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 18, "title": "정책집행 연구모형", "desc": "하향적 접근(사바티어·매즈매니언) vs 상향적 접근(립스키의 일선관료제), 엘모어의 전향적·후향적 매핑.", "isNew": false}, {"id": "S1_3_19", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 19, "title": "정책집행 유형론(나카무라와 스몰우드)", "desc": "고전적 기술자형, 지시적 위임가형, 협상가형, 재량적 실험가형, 관료적 기업가형.", "isNew": false}, {"id": "S1_3_20", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "정책학", "num": 20, "title": "정책평가와 타당성", "desc": "진실험·준실험·비실험 설계, 내적 타당성 저해요인(역사·성숙·선발·회귀·상실 등)과 외적 타당성, 정책변동·종결.", "isNew": false}, {"id": "S1_3_21", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 21, "title": "조직이론의 변천", "desc": "고전·신고전·현대조직이론, 거시조직이론(구조적 상황이론·자원의존·거래비용·조직군 생태학·제도화이론).", "isNew": false}, {"id": "S1_3_22", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 22, "title": "조직의 구조변수와 원리", "desc": "복잡성·공식화·집권화, 계층제·통솔범위·명령통일·전문화·조정의 원리, 계선과 막료.", "isNew": false}, {"id": "S1_3_23", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 23, "title": "관료제와 탈관료제", "desc": "베버의 이념형 관료제와 병리현상(목표대치·동조과잉), 애드호크라시·매트릭스·팀제·네트워크·학습조직.", "isNew": false}, {"id": "S1_3_24", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 24, "title": "공공조직의 유형(민츠버그·우리나라 기관)", "desc": "책임운영기관(기관장 임기·특별회계), 공기업(시장형·준시장형)·준정부기관.", "isNew": false}, {"id": "S1_3_25", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 25, "title": "동기부여 내용이론", "desc": "매슬로우 욕구계층, 앨더퍼 ERG, 허즈버그 2요인(위생·동기), 맥그리거 X·Y이론, 맥클레랜드 성취동기.", "isNew": false}, {"id": "S1_3_26", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 26, "title": "동기부여 과정이론", "desc": "브룸의 기대이론(VIE), 아담스의 공정성이론, 로크의 목표설정이론, 스키너의 강화이론, 공공봉사동기(PSM).", "isNew": false}, {"id": "S1_3_27", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 27, "title": "리더십 이론", "desc": "특성이론, 행태이론(블레이크-머튼 관리격자), 상황이론(피들러·허시와 블랜차드·하우스), 거래적 vs 변혁적 리더십.", "isNew": false}, {"id": "S1_3_28", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "조직론", "num": 28, "title": "조직관리와 변동", "desc": "갈등관리(토마스 유형), 의사소통, 권력유형(프렌치와 레이븐), 조직발전(OD), 목표관리(MBO), 총체적 품질관리(TQM).", "isNew": false}, {"id": "S1_3_29", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 29, "title": "인사행정의 제도적 기반", "desc": "엽관주의, 실적주의, 직업공무원제, 대표관료제(소극적 vs 적극적 대표성), 중앙인사기관(인사혁신처).", "isNew": false}, {"id": "S1_3_30", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 30, "title": "공직분류체계", "desc": "개방형 vs 폐쇄형, 계급제 vs 직위분류제(직무분석·직무평가), 고위공무원단 제도(역량평가·적격심사).", "isNew": false}, {"id": "S1_3_31", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 31, "title": "공무원의 종류와 임용", "desc": "경력직(일반·특정) vs 특수경력직(정무·별정), 개방형 직위·공모직위, 승진·전보·전직·파견.", "isNew": false}, {"id": "S1_3_32", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 32, "title": "능력발전과 근무성적평정", "desc": "교육훈련, 다면평가, 평정오류(후광·관대화·중심화·상동적·최근효과), 목표관리제·성과계약평가.", "isNew": false}, {"id": "S1_3_33", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 33, "title": "보수와 연금·사기관리", "desc": "보수결정 요인, 성과급(연봉제·성과상여금), 공무원연금 개혁(기여금·지급률), 고충처리·소청심사.", "isNew": false}, {"id": "S1_3_34", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 34, "title": "공무원의 신분보장과 징계", "desc": "직위해제 vs 직권면직, 징계의 종류(파면·해임·강등·정직·감봉·견책)와 효력, 적극행정 면책.", "isNew": false}, {"id": "S1_3_35", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "인사행정론", "num": 35, "title": "공직윤리와 공무원단체", "desc": "정치적 중립, 공직자윤리법(재산등록·공개·취업제한), 이해충돌방지법, 공무원노조(단결·단체교섭권, 쟁의금지).", "isNew": false}, {"id": "S1_3_36", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 36, "title": "예산의 개념과 원칙", "desc": "고전적 예산원칙(공개·명료·단일·통일·한정성 등)과 현대적 원칙, 예산원칙의 예외(특별회계·기금·계속비·이월 등).", "isNew": false}, {"id": "S1_3_37", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 37, "title": "예산의 종류와 분류", "desc": "일반회계·특별회계·기금, 본예산·수정·추가경정·준예산, 통합재정, 기능별·품목별·경제성질별 분류.", "isNew": false}, {"id": "S1_3_38", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 38, "title": "예산과정(편성·심의·집행·결산)", "desc": "국가재정운용계획(5년), 예산안 국회 제출(120일 전)·의결(30일 전), 이용·전용·이체·이월·예비비, 결산검사(감사원).", "isNew": false}, {"id": "S1_3_39", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 39, "title": "예산결정이론", "desc": "점증주의(와일다브스키) vs 총체주의(합리주의), 다중합리성, 단절균형이론, 공공선택론적 예산이론.", "isNew": false}, {"id": "S1_3_40", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 40, "title": "예산제도의 변천", "desc": "품목별(LIBS), 성과주의(PBS), 계획예산(PPBS), 영기준예산(ZBB), 자본예산, 신성과주의예산(PBS/자율편성).", "isNew": false}, {"id": "S1_3_41", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 41, "title": "현대 재정개혁 제도", "desc": "총액배분자율편성(Top-down), 디지털예산회계(dBrain+·발생주의/복식부기), 성인지예산, 주민참여예산, 예비타당성조사.", "isNew": false}, {"id": "S1_3_42", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 42, "title": "행정책임과 행정통제", "desc": "외적·내적 통제(길버트 모형), 공식적·비공식적 통제, 옴부즈만(국민권익위원회), 내부고발자 보호.", "isNew": false}, {"id": "S1_3_43", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "재무행정론·환류", "num": 43, "title": "전자정부와 디지털플랫폼정부", "desc": "지식정보사회, 전자정부 발전단계, 빅데이터·AI 기반 행정, 정보격차·프라이버시, 행정개혁 저항 극복.", "isNew": false}, {"id": "S1_3_44", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 44, "title": "지방자치의 의의와 계층구조", "desc": "주민자치 vs 단체자치, 광역·기초 2계층제, 특별자치시·특별자치도·특례시, 지방자치단체의 구역 변경.", "isNew": false}, {"id": "S1_3_45", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 45, "title": "지방자치단체의 사무배분", "desc": "자치사무·단체위임사무·기관위임사무(구별기준·경비부담·통제방식), 보충성의 원칙.", "isNew": false}, {"id": "S1_3_46", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 46, "title": "중앙통제와 정부 간 관계(IGR)", "desc": "입법·사법·행정적 통제(직무이행명령·재의요구·제소지시), 라이트의 IGR 모형(분리·포괄·중첩), 중앙지방협력회의.", "isNew": false}, {"id": "S1_3_47", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 47, "title": "주민참여제도(지방자치법)", "desc": "주민조례발안제(청구권자·요건), 주민감사청구, 주민소송, 주민투표, 주민소환제.", "isNew": false}, {"id": "S1_3_48", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 48, "title": "지방자치단체의 기관구성", "desc": "기관대립형(우리나라) vs 기관통합형, 지방의회의 권한(조례제정·예산심의·행정사무감사/조사), 단체장의 선결처분권·재의요구권.", "isNew": false}, {"id": "S1_3_49", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 49, "title": "자치입법권(조례와 규칙)", "desc": "조례제정권의 한계(법령우위·법률유보, 초과조례·선점영역 판례), 규칙과의 관계.", "isNew": false}, {"id": "S1_3_50", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "지방자치행정", "num": 50, "title": "지방재정과 자주재원·의존재원", "desc": "재정자립도·재정자주도, 지방세(보통세·목적세), 세외수입, 지방교부세(보통·특별·부동산·소방안전), 국고보조금, 지방채.", "isNew": false}, {"id": "S1_3_51", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 51, "title": "제3섹터(NGO)·사회적 기업·민관협력(PPP)", "desc": "BTO·BTL·BOO 민간투자 방식 비교, 비영리조직과 사회적 경제조직의 공공서비스 공급.", "isNew": true}, {"id": "S1_3_52", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 52, "title": "정책결정요인이론과 정책네트워크 모형", "desc": "경제적 vs 정치적 요인 논쟁(다이·샤칸스키), 철의 삼각·이슈네트워크·정책공동체(로즈 모형).", "isNew": true}, {"id": "S1_3_53", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 53, "title": "정책학습과 정책옹호연합모형(ACF)", "desc": "사바티어의 신념체계(심층핵심·정책핵심·이차적 신념), 정책중개자, 외부충격에 의한 정책변동.", "isNew": true}, {"id": "S1_3_54", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 54, "title": "조직문화와 조직효과성 평가모형", "desc": "퀸과 맥그래스의 경쟁가치모형(집단·발전·합리·위계문화), 목표·체제자원·이해관계자모형·BSC.", "isNew": true}, {"id": "S1_3_55", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 55, "title": "공직 개방성·역량기반 인사관리·적극행정", "desc": "개방형 직위 vs 공모직위, 순환보직 장단점, 공무원 역량평가(AC), 적극행정 면책 및 운영규정.", "isNew": true}, {"id": "S1_3_56", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 56, "title": "성과관리와 정부업무평가기본법", "desc": "자체평가·특정평가·재평가, 성과지표 유형(투입·과정·산출·결과), 논리모형.", "isNew": true}, {"id": "S1_3_57", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 57, "title": "조세지출예산제도와 재정건전성·국가채무", "desc": "조세지출(비과세·감면), 통합재정수지 vs 관리재정수지, 재정준칙, 국가채무(D1·D2·D3).", "isNew": true}, {"id": "S1_3_58", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 58, "title": "정부회계제도(발생주의·복식부기)와 재무제표", "desc": "현금주의 vs 발생주의, 국가회계법상 재무제표(재정상태표·재정운영표·순자산변동표).", "isNew": true}, {"id": "S1_3_59", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 59, "title": "지방자치단체의 광역행정과 협력방식", "desc": "특별지방자치단체(메가시티), 행정협의회, 지방자치단체조합, 사무위탁의 특징 비교.", "isNew": true}, {"id": "S1_3_60", "stage": "1차", "subject": "행정학개론(지방자치행정 포함)", "short": "행정학개론", "section": "필수 보강 심화 주제 (사각지대 제거)", "num": 60, "title": "지방의회 인사권 독립과 분쟁조정·자치경찰제", "desc": "지방의회 사무직원 인사권 독립 및 정책지원관, 중앙·지방분쟁조정위원회, 자치경찰제.", "isNew": true}, {"id": "S2_1_01", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 1, "title": "계약자유의 원칙과 제한", "desc": "체결·상대방선택·내용결정·방식의 자유, 체약강제 및 약관규제법상 설명의무·불공정약관 무효.", "isNew": false}, {"id": "S2_1_02", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 2, "title": "청약과 청약의 유인 구별", "desc": "확정적 의사표시 여부, 승낙기간 정한 청약의 구속력(철회 제한), 연착된 승낙의 효력.", "isNew": false}, {"id": "S2_1_03", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 3, "title": "승낙의 효력발생과 계약성립시기", "desc": "격지자 간 발신주의(제531조)와 도달주의의 조화, 변경을 가한 승낙(거절+새 청약).", "isNew": false}, {"id": "S2_1_04", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 4, "title": "교차청약과 의사실현에 의한 계약성립", "desc": "제533조(양 청약 도달 시), 제532조(승낙으로 인정되는 사실 발생 시).", "isNew": false}, {"id": "S2_1_05", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 5, "title": "계약체결상의 과실책임(제535조)", "desc": "원시적 전부불능 요건, 신뢰이익 배상(이행이익 한도), 계약교섭의 부당파기(불법행위 책임).", "isNew": false}, {"id": "S2_1_06", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 6, "title": "동시이행의 항변권(제536조) 성립요건", "desc": "쌍무계약·대가적 채무, 이행기 도래(선행이행의무자의 예외-불안의 항변권·이행기 도래).", "isNew": false}, {"id": "S2_1_07", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 7, "title": "동시이행의 항변권의 효력", "desc": "이행거절권능(상환이행판결), 이행지체 책임 면제, 상계금지, 원상회복·보증금반환과의 확대 적용.", "isNew": false}, {"id": "S2_1_08", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 8, "title": "채무자 위험부담주의(제537조)", "desc": "쌍방 귀책사유 없는 후발적 불능, 반대급부청구권 소멸, 대상청구권 행사 시 반대급부 존속.", "isNew": false}, {"id": "S2_1_09", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 9, "title": "채권자 위험부담주의(제538조)", "desc": "채권자 귀책사유·수령지체 중 불능, 반대급부청구권 존속 및 이익상환의무(제538조 제2항).", "isNew": false}, {"id": "S2_1_10", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 10, "title": "제3자를 위한 계약(제539조) 성립과 효력", "desc": "보상관계·대가관계, 제3자의 수익의사표시, 낙약자의 항변권(제542조).", "isNew": false}, {"id": "S2_1_11", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 11, "title": "제3자를 위한 계약의 해제와 원상회복", "desc": "요약자의 해제권(제3자 동의 불요), 해제 시 원상회복 당사자(낙약자 → 요약자, 제3자 반환의무 부정).", "isNew": false}, {"id": "S2_1_12", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 12, "title": "법정해제권(이행지체·제544조)", "desc": "상당한 기간을 정한 최고, 최고 불요 사유(이행거절 의사표시·정기행위 제545조).", "isNew": false}, {"id": "S2_1_13", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 13, "title": "법정해제권(이행불능·제546조)", "desc": "채무자 귀책사유 요건, 최고 없이 즉시 해제, 일부불능 시 계약목적 달성 여부.", "isNew": false}, {"id": "S2_1_14", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 14, "title": "불완전이행과 부수적 채무 불이행", "desc": "추완 가능 여부에 따른 이행지체/이행불능 유추, 주된 채무 vs 부수적 채무(원칙적 해제 불가).", "isNew": false}, {"id": "S2_1_15", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 15, "title": "사정변경으로 인한 계약해제", "desc": "대법원 판례의 엄격한 요건(객관적 사정, 예견불가능, 귀책사유 부존재, 신의칙상 현저한 부당).", "isNew": false}, {"id": "S2_1_16", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 16, "title": "해제권의 행사와 불가분성(제547조)", "desc": "행사 불가분·소멸 불가분, 해제 의사표시의 철회 금지, 조건·기한 금지.", "isNew": false}, {"id": "S2_1_17", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 17, "title": "해제의 효과 — 원상회복의무(제548조)", "desc": "직접효과설(물권적 효과설), 선의·악의 불문 전액 반환, 금전반환 시 수령일로부터 이자 가산.", "isNew": false}, {"id": "S2_1_18", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 18, "title": "해제와 제3자 보호(제548조 제1항 단서)", "desc": "보호되는 제3자의 범위(해제 전 새로운 이해관계+완전한 권리 취득, 해제 후 말소등기 전 선의의 제3자).", "isNew": false}, {"id": "S2_1_19", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 19, "title": "해제와 손해배상(제551조)", "desc": "이행이익 배상 원칙, 신뢰이익 배상 선택 가능 여부, 과실상계 및 손익상계.", "isNew": false}, {"id": "S2_1_20", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 20, "title": "합의해제(해제계약)와 실권약관", "desc": "제548조 이자 가산 미적용, 손해배상청구권 부존재(특약 제외), 실권약관의 자동해제 효력 판례.", "isNew": false}, {"id": "S2_1_21", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 21, "title": "계약의 해지(제550조)", "desc": "계속적 계약의 장래효, 청산의무, 해지권 행사와 손해배상.", "isNew": false}, {"id": "S2_1_22", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 22, "title": "증여계약의 해제", "desc": "서면에 의하지 않은 증여(제555조, 이행 완료 부분 불가), 망은행위(제556조), 사정변경(제557조).", "isNew": false}, {"id": "S2_1_23", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 23, "title": "특수증여(부담부증여·정기증여·사인증여)", "desc": "부담부증여의 쌍무계약 규정 준용 및 부담 불이행 시 해제, 사인증여의 유증 준용.", "isNew": false}, {"id": "S2_1_24", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 24, "title": "매매의 예약(제564조)", "desc": "일방예약 추정, 예약완결권의 법적 성질(형성권, 10년 제척기간), 가등기와의 관계.", "isNew": false}, {"id": "S2_1_25", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 총론 (전원 사례형 대비)", "num": 25, "title": "매매의 계약금(해약금·제565조)", "desc": "요물계약성(계약금 일부만 지급 시 해제 기준액은 약정 계약금 전액), 이행의 착수(중도금 지급), 배액상환 및 공탁 불요.", "isNew": false}, {"id": "S2_1_26", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 26, "title": "매도인의 담보책임 총설", "desc": "법정책임설 vs 채무불이행책임설, 무과실책임, 담보책임 면제특약의 효력(악의 시 무효).", "isNew": false}, {"id": "S2_1_27", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 27, "title": "권리의 전부 타인귀속(제570조)", "desc": "선의 매수인의 해제·손해배상(이행이익), 악의 매수인의 해제권만 인정, 매도인 선의 해제(제571조).", "isNew": false}, {"id": "S2_1_28", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 28, "title": "권리의 일부 타인귀속(제572조)과 수량부족·일부멸실(제574조)", "desc": "대금감액·해제·손해배상, 수량지정매매의 의미, 제척기간(1년).", "isNew": false}, {"id": "S2_1_29", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 29, "title": "용익적 권리 제한(제575조)과 저당권·전세권 행사(제576조)", "desc": "선의 매수인 보호, 제576조의 악의 매수인 보호(출재상환청구·손해배상).", "isNew": false}, {"id": "S2_1_30", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 30, "title": "특정물 매매의 하자담보책임(제580조)", "desc": "법률적 장애 포함 여부, 선의·무과실 요건, 제척기간(안 날로부터 6개월), 채무불이행책임 경합.", "isNew": false}, {"id": "S2_1_31", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 31, "title": "종류물 매매의 하자담보책임(제581조)", "desc": "완전물급부청구권(제2항), 대금감액청구권 부존재, 제척기간 6개월.", "isNew": false}, {"id": "S2_1_32", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 32, "title": "경매에서의 담보책임(제578조)", "desc": "권리의 하자만 적용(물건 하자 배제), 채무자·배당 채권자에 대한 순차적 대금반환청구.", "isNew": false}, {"id": "S2_1_33", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 33, "title": "환매(제590조~제595조)", "desc": "매매계약과 동시 특약, 환매기간(부동산 5년·동산 3년, 연장 불가), 환매등기의 대항력, 환매권 행사 효과.", "isNew": false}, {"id": "S2_1_34", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 34, "title": "임대인의 권리와 의무(제623조)", "desc": "사용·수익 상태 유지의무(수선의무 범위 및 면제특약 효력), 방해제거의무.", "isNew": false}, {"id": "S2_1_35", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 35, "title": "임차인의 비용상환청구권(제626조)", "desc": "필요비(지출 즉시) vs 유익비(임대차 종료 시·가액증가 현존), 6개월 제척기간, 포기특약 유효성(원상복구 약정).", "isNew": false}, {"id": "S2_1_36", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 36, "title": "건물임차인의 부속물매수청구권(제646조)", "desc": "임대인 동의 얻어 부속·매수한 물건, 객관적 편익 증가, 채무불이행 해지 시 배제, 강행규정.", "isNew": false}, {"id": "S2_1_37", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 37, "title": "토지임차인의 지상물매수청구권(제643조)", "desc": "갱신청구권 거절 시 행사, 현존 건물(무허가 포함), 차임연체 해지 시 배제, 형성권 및 동시이행.", "isNew": false}, {"id": "S2_1_38", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 38, "title": "임차권의 양도와 전대(제629조~제632조)", "desc": "무단 양도·전대 시 해지권과 배신행위 부정론(소부분 사용·신뢰파괴 없음), 적법 전대의 3면 법률관계.", "isNew": false}, {"id": "S2_1_39", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 39, "title": "임대차보증금의 법적 성질과 효력", "desc": "연체차임 등 당연공제(명도 시), 동시이행관계, 임대인 지위 승계 시 보증금 반환의무 승계.", "isNew": false}, {"id": "S2_1_40", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 40, "title": "임대차의 종료와 묵시의 갱신(제635조·제639조)", "desc": "기간 약정 없는 경우 해지통고(임대인 6월·임차인 1월), 묵시갱신 시 제3자 담보 소멸.", "isNew": false}, {"id": "S2_1_41", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 41, "title": "주택·상가건물 임대차보호법 핵심 쟁점", "desc": "대항력·우선변제권·최우선변제권, 계약갱신요구권, 권리금 회수기회 보호(상임법).", "isNew": false}, {"id": "S2_1_42", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 42, "title": "도급계약의 성질과 소유권 귀속", "desc": "완성된 건물의 원시취득자(수급인 원칙 vs 도급인 명의 건축허가·재료 제공 특약).", "isNew": false}, {"id": "S2_1_43", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 43, "title": "수급인의 하자담보책임(제667조~제671조)", "desc": "하자보수청구·손해배상(과다비용 예외), 건물·토지공작물 해제 금지(제668조 단서), 존속기간(1년·5년·10년).", "isNew": false}, {"id": "S2_1_44", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 44, "title": "도급인의 해제권(제673조)과 파산(제674조)", "desc": "일 완성 전 임의해제(손해배상 요건), 기성고 정산 및 채무불이행 해제와의 구별.", "isNew": false}, {"id": "S2_1_45", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 45, "title": "위임계약의 효력(제680조~제689조)", "desc": "선관주의의무, 복임권 제한(제682조), 비용선급·상환청구권, 상호 임의해지 자유(불리한 시기 배상).", "isNew": false}, {"id": "S2_1_46", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 46, "title": "임치와 소비임치(제693조~제702조)", "desc": "무상수치인의 자기재산 동일주의의무, 소비임치(예금계약·소비대차 규정 준용 및 반환시기 특칙).", "isNew": false}, {"id": "S2_1_47", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 47, "title": "조합의 성립과 재산관계(제703조~제715조)", "desc": "조합재산의 합유(지분처분·분할청구 금지), 조합채무의 분담(손실부담비율·균등, 상행위 연대).", "isNew": false}, {"id": "S2_1_48", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 48, "title": "조합의 업무집행·대표·탈퇴·해산", "desc": "업무집행자 선임·사임·해임, 탈퇴 사유와 지분계산(탈퇴 당시 재산상태 평가), 해산과 청산.", "isNew": false}, {"id": "S2_1_49", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 49, "title": "화해계약의 효력과 착오취소 제한(제731조~제733조)", "desc": "창설적 효력, 화해의 목적인 분쟁 사항은 착오취소 불가(자격·분쟁 외 전제사항은 취소 가능).", "isNew": false}, {"id": "S2_1_50", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "계약 각론 (전원 사례형 대비)", "num": 50, "title": "소비대차·사용대차·여행계약·현상광고 비교", "desc": "낙성계약화, 사용대차의 무상성·해지, 여행계약의 대금감액·해지·담보책임(제674조의2~9).", "isNew": false}, {"id": "S2_1_51", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 51, "title": "약관의 규제(편입·해석·내용통제) 사례", "desc": "약관의 명시·설명의무 위반 효과(계약 내용 불편입), 개별약정 우선의 원칙, 작성자 불이익의 원칙.", "isNew": true}, {"id": "S2_1_52", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 52, "title": "선행이행의무와 잔금기일 도래 판례 사례", "desc": "중도금 미지급 상태에서 잔금기일 도래 시 중도금·잔금과 소유권이전등기의 동시이행 및 지연손해금 정산.", "isNew": true}, {"id": "S2_1_53", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 53, "title": "대상청구권과 위험부담 복합 사례", "desc": "토지 수용보상금·화재보험금에 대한 매수인의 대상청구권 요건 및 행사 시 반대급부(대금) 이행의무.", "isNew": true}, {"id": "S2_1_54", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 54, "title": "매매의 과실 귀속(제587조)과 대금지급거절권(제588조)", "desc": "목적물 인도 전 과실은 매도인 귀속(대금 완납 시 매수인 귀속 판례), 권리 주장자 출현 시 대금지급거절권.", "isNew": true}, {"id": "S2_1_55", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 55, "title": "계약금의 위약금·위약벌 구별 및 손해배상액 예정", "desc": "위약금의 손해배상액 예정 추정(제398조 제4항), 법원 직권감액(위약벌은 불가), 해약금 해제와 채무불이행 해제 경합.", "isNew": true}, {"id": "S2_1_56", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 56, "title": "임차물 화재·멸실 시 임차인의 손해배상 범위", "desc": "임차물 반환불능 시 귀책사유 입증책임(임차인), 임차부분 외 임대인 소유 건물 부분에 대한 배상 책임(전원합의체 판례).", "isNew": true}, {"id": "S2_1_57", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 57, "title": "임대차 대항력과 임대인 지위 승계 사례", "desc": "건물 소유 목적 토지임차권의 건물등기 대항력(제622조), 임차주택 양수인의 지위 당연승계와 임차인의 이의제기.", "isNew": true}, {"id": "S2_1_58", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 58, "title": "도급 보수청구권과 하자보수·손해배상의 동시이행·상계", "desc": "수급인의 보수채권과 도급인의 하자보수·손해배상채권의 동시이행 관계, 미완성 시 기성고 비율 정산.", "isNew": true}, {"id": "S2_1_59", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 59, "title": "위임의 종료와 긴급처분의무(제691조)·비율보수(제686조)", "desc": "무상위임 원칙과 보수특약, 중도 종료 시 비율 보수청구권, 위임 종료 후 긴급처분의무.", "isNew": true}, {"id": "S2_1_60", "stage": "2차", "subject": "민법(계약)", "short": "민법계약", "section": "필수 보강 사례형 심화 주제 (고득점 핵심)", "num": 60, "title": "계약 해제·취소와 채권총론(이행보조자·손해배상 범위·부당이득) 연계", "desc": "원상회복(제548조) vs 부당이득(제741조), 이행보조자(제391조), 통상손해·특별손해(제393조) 및 과실상계.", "isNew": true}, {"id": "S2_2_01", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 1, "title": "행정절차의 의의·기능 및 헌법적 근거", "desc": "적법절차의 원리, 행정의 민주화·공정성·투명성·신뢰성 확보.", "isNew": false}, {"id": "S2_2_02", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 2, "title": "행정절차법의 적용범위와 적용제외(제3조)", "desc": "일반법적 지위, 제3조 제2항 9개 적용제외 사항(국회·법원·병역·외국인 출입국·공무원 인사 등)과 해석 한계.", "isNew": false}, {"id": "S2_2_03", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 3, "title": "신의성실 및 신뢰보호의 원칙(제4조)", "desc": "법령 해석·관행의 일반적 수용, 소급적용 금지와 공익·제3자 이익 침해 예외.", "isNew": false}, {"id": "S2_2_04", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 4, "title": "행정청의 관할 및 협조(제6조~제8조)", "desc": "관할 불명 시 상급행정청 결정, 행정응원(요건·거부사유·비용부담).", "isNew": false}, {"id": "S2_2_05", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 5, "title": "당사자등의 자격과 지위승계(제9조~제10조)", "desc": "당사자·이해관계인, 상속·합병·양수 등에 의한 지위승계와 통지.", "isNew": false}, {"id": "S2_2_06", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 6, "title": "대표자 선정(제11조)과 대리인 선임(제12조)", "desc": "다수 당사자 시 3인 이내 대표자 선정, 대리인 자격(법정대리인·변호사·행정청 허가)과 권한.", "isNew": false}, {"id": "S2_2_07", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 7, "title": "송달의 방법(제14조)", "desc": "우편·교부·정보통신망(동의 요건), 송달받을 자의 주소 등 확인 불가 시 공시송달 요건.", "isNew": false}, {"id": "S2_2_08", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 8, "title": "송달의 효력발생(제15조)", "desc": "도달주의 원칙, 전자문서 입력 시, 공시송달(공고일로부터 14일 경과, 국외 2개월 등 긴급 예외).", "isNew": false}, {"id": "S2_2_09", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 9, "title": "신청에 의한 처분(제17조)", "desc": "문서신청 원칙, 구비서류 보완요구, 신청의 변경·취하, 전자신청 및 복합민원 처리.", "isNew": false}, {"id": "S2_2_10", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 10, "title": "처분기준의 설정·공표(제20조)", "desc": "구체적 설정·공표 의무, 예외사유(성질상 곤란·공공의 안전), 당사자의 해석요청권.", "isNew": false}, {"id": "S2_2_11", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 11, "title": "처리기간의 설정·공표(제19조)", "desc": "종류별 처리기간 공표, 부득이한 사유로 인한 1회 연장 및 통지, 산입 제외 기간.", "isNew": false}, {"id": "S2_2_12", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 12, "title": "불이익처분의 사전통지(제21조)", "desc": "당사자 권익 제한·의무 부과 시 통지사항(처분제목·법적근거·의견제출 기한 등), 청문 10일 전 통지.", "isNew": false}, {"id": "S2_2_13", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 13, "title": "사전통지의 예외사유(제21조 제4항)", "desc": "공공의 안전·복리 긴급 필요, 법령상 자격 소멸의 객관적 증명, 의견청취 현저히 곤란·불필요, 당사자 의견진술 포기.", "isNew": false}, {"id": "S2_2_14", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 14, "title": "거부처분과 사전통지·의견청취", "desc": "대법원 판례의 입장(권익 제한에 해당하지 않아 원칙적 부정)과 학설의 비판.", "isNew": false}, {"id": "S2_2_15", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 15, "title": "의견청취의 3가지 유형(제22조)", "desc": "청문·공청회·의견제출의 실시 요건 및 상호 관계.", "isNew": false}, {"id": "S2_2_16", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 16, "title": "의견제출 절차(제27조~제27조의2)", "desc": "서면·말·정보통신망 제출, 증거자료 제출, 제출된 의견의 반영 의무 및 결과 통지.", "isNew": false}, {"id": "S2_2_17", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 17, "title": "청문주재자(제28조·제29조)", "desc": "선정 자격(2명 이상 선정 가능), 제척·기피·회피 사유 및 절차, 독립성 보장.", "isNew": false}, {"id": "S2_2_18", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 18, "title": "청문의 진행과 증거조사(제30조~제33조)", "desc": "공개 여부(원칙 비공개·신청 공개), 병합·분리, 당사자의 문서열람·복사청구권(제37조), 직권·신청 증거조사.", "isNew": false}, {"id": "S2_2_19", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 19, "title": "청문조서·의견서 작성 및 청문의 재개(제34조~제36조)", "desc": "조서 열람·확인 및 정정요구, 새로운 사정 발견 시 청문 재개, 청문결과의 반영.", "isNew": false}, {"id": "S2_2_20", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 20, "title": "공청회 및 전자공청회(제38조~제39조의2)", "desc": "개최 통지(14일 전), 주재자·발표자 선정, 전자공청회의 병행 의무화 및 단독 개최 요건.", "isNew": false}, {"id": "S2_2_21", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 21, "title": "처분의 이유제시(제23조)", "desc": "근거와 이유 제시 의무, 예외사유(신청 그대로 인정·단순반복·긴급), 사후 이유제시 요청권, 이유제시의 정도.", "isNew": false}, {"id": "S2_2_22", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 22, "title": "처분의 방식·정정 및 고지(제24조~제26조)", "desc": "문서주의 원칙과 예외, 오기·오산의 직권/신청 정정, 불복방법(행정심판·소송) 고지의무.", "isNew": false}, {"id": "S2_2_23", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 23, "title": "확약(제40조의2)", "desc": "행정절차법상 확약의 의의·방식(문서주의), 확약의 구속력과 실효사유(사실·법률상태 변경 등).", "isNew": false}, {"id": "S2_2_24", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 24, "title": "위반사실 등의 공표(제40조의3)", "desc": "법률 근거 요건, 사전통지 및 의견제출 기회 부여, 사실과 다른 공표 시 정정공표 의무.", "isNew": false}, {"id": "S2_2_25", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "행정절차법 총칙·처분절차", "num": 25, "title": "행정계획의 확정절차(제40조의4)", "desc": "다수 이해관계인 관련 행정계획의 사전 예고·의견청취 및 결과 반영.", "isNew": false}, {"id": "S2_2_26", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 26, "title": "신고(제40조)", "desc": "행정절차법상 신고의 요건(기재사항·구비서류), 형식적 요건 완비 시 도달 시점에 의무 이행 간주, 수리를 요하는 신고와의 구별.", "isNew": false}, {"id": "S2_2_27", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 27, "title": "행정상 입법예고(제41조~제45조)", "desc": "대상(법령 제정·개정·폐지), 예고기간(40일 이상, 자치법규 20일 이상), 예외사유, 의견제출 및 처리결과 통지.", "isNew": false}, {"id": "S2_2_28", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 28, "title": "행정예고(제46조~제47조)", "desc": "국민생활에 큰 영향을 미치는 정책·제도·계획의 예고(20일 이상), 입법예고 규정의 준용.", "isNew": false}, {"id": "S2_2_29", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 29, "title": "행정지도(제48조~제51조)", "desc": "비례·임의성·불이익조치 금지 원칙, 방식(신분·취지·내용 제시, 서면교부청구), 의견제출, 다수인 대상 행정지도 공표.", "isNew": false}, {"id": "S2_2_30", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 30, "title": "국민참여의 확대(제52조)", "desc": "온라인 정책토론, 설문조사 등 국민참여 활성화 및 행정청의 지원 의무.", "isNew": false}, {"id": "S2_2_31", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 31, "title": "절차하자의 독자적 위법성", "desc": "기속행위와 재량행위의 구별 논의, 대법원 판례의 입장(절차위반만으로 독립적 취소사유 인정).", "isNew": false}, {"id": "S2_2_32", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 32, "title": "절차하자의 치유", "desc": "치유의 허용 요건(이유제시·청문 등), 시간적 한계(행정쟁송 제기 전까지, 판례의 엄격한 태도).", "isNew": false}, {"id": "S2_2_33", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 33, "title": "행정조사기본법의 목적과 기본원칙(제4조)", "desc": "최소한의 조사, 중복조사 금지, 임의조사 원칙, 사전통지 원칙, 조사결과의 목적 외 사용 금지.", "isNew": false}, {"id": "S2_2_34", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 34, "title": "행정조사의 근거와 조사대상 선정(제5조·제7조)", "desc": "법령 근거 원칙(자발적 협조 예외), 정기조사 원칙과 수시조사 예외, 표본조사.", "isNew": false}, {"id": "S2_2_35", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 35, "title": "행정조사의 방법(제9조~제13조)", "desc": "출석·진술요구, 보고·자료제출 요구, 현장조사(증표 제시·해 뜨기 전/진 후 제한), 시료채취·영치.", "isNew": false}, {"id": "S2_2_36", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 36, "title": "공동조사 및 중복조사의 제한(제14조·제15조)", "desc": "동일 사안에 대한 관계기관 공동조사, 정기·수시조사 중복 제한.", "isNew": false}, {"id": "S2_2_37", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 37, "title": "행정조사의 사전통지(제17조)와 의견제출(제18조)", "desc": "조사 개시 7일 전 서면통지 원칙, 예외사유(증거인멸 우려·자발적 협조 등), 조사 연기신청.", "isNew": false}, {"id": "S2_2_38", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 38, "title": "행정조사 결과의 통지(제24조)와 자율관리체제(제25조)", "desc": "조사결과 확정 후 7일 이내 서면통지, 자율신고제도.", "isNew": false}, {"id": "S2_2_39", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 39, "title": "정보공개법의 의의와 청구권자(제5조)", "desc": "알 권리 보장, 모든 국민(법인·단체 포함) 및 일정 외국인, 공공기관의 범위.", "isNew": false}, {"id": "S2_2_40", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 40, "title": "비공개대상정보(정보공개법 제9조 제1항)", "desc": "8가지 비공개 사유(법령상 비밀, 국가안보, 생명·신체, 재판·수사, 내부검토과정, 개인정보, 영업비밀, 부동산투기 등)와 판례.", "isNew": false}, {"id": "S2_2_41", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 41, "title": "정보공개 청구 및 결정절차(제10조~제13조)", "desc": "10일 이내 결정(10일 연장 가능), 부분공개(제14조), 제3자 의견청취(3일 이내) 및 비공개요청권.", "isNew": false}, {"id": "S2_2_42", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 42, "title": "정보공개 거부 시 불복절차(제18조~제20조)", "desc": "이의신청(30일 이내·7일 이내 결정), 행정심판·행정소송, 제3자의 불복절차(공개실시 30일 유예).", "isNew": false}, {"id": "S2_2_43", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 43, "title": "개인정보 보호법의 기본원칙(제3조)과 정의", "desc": "개인정보·가명정보·정보주체·개인정보처리자 개념, 목적 명확화·최소수집 원칙.", "isNew": false}, {"id": "S2_2_44", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 44, "title": "개인정보의 수집·이용 및 제3자 제공(제15조~제18조)", "desc": "동의 요건, 법률 특별규정 등 예외사유, 목적 외 이용·제공 제한.", "isNew": false}, {"id": "S2_2_45", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 45, "title": "민감정보·고유식별정보 처리 제한 및 영상정보처리기기(제23조~제25조)", "desc": "별도 동의·법령 근거 요건, 고정형·이동형 영상정보처리기기 설치 제한.", "isNew": false}, {"id": "S2_2_46", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 46, "title": "정보주체의 권리(제35조~제37조의2)", "desc": "열람·정정·삭제·처리정지 요구권, 자동화된 결정에 대한 거부·설명요구권(최근 개정 핵심).", "isNew": false}, {"id": "S2_2_47", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 47, "title": "개인정보 유출 통지·신고 및 분쟁조정·손해배상", "desc": "유출 통지(72시간 이내 등), 징벌적 손해배상 및 법정손해배상 제도.", "isNew": false}, {"id": "S2_2_48", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 48, "title": "행정기본법상 처분의 절차적 권리(제14조~제23조)", "desc": "처분 시 법령 적용기준, 자동적 처분, 제재처분 제척기간(5년).", "isNew": false}, {"id": "S2_2_49", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 49, "title": "행정기본법상 이의신청(제36조)과 처분의 재심사(제37조)", "desc": "30일 이내 이의신청(행정심판 청구기간 연동), 쟁송 불가 처분의 재심사 요건(60일 이내).", "isNew": false}, {"id": "S2_2_50", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "신고·입법예고·행정지도·절차하자·연계법령", "num": 50, "title": "행정절차법·행정조사기본법·정보공개법 종합 사례", "desc": "위법한 현장조사 → 사전통지 누락 불이익처분 → 정보공개청구 거부의 연계 쟁점.", "isNew": false}, {"id": "S2_2_51", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 51, "title": "전자적 행정절차와 정보통신망 이용 특칙", "desc": "전자송달 동의 원칙(제14조), 전자신청(제17조), 전자공청회(제39조의2), 온라인 정책토론(제52조).", "isNew": true}, {"id": "S2_2_52", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 52, "title": "다수 행정청 관여 처분(제18조)과 구비서류 보완·반려", "desc": "대표행정청 지정 및 협조 의무, 신청서류 흠결 시 상당기간 보완요구와 반려 요건.", "isNew": true}, {"id": "S2_2_53", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 53, "title": "처분기준 설정·공표(제20조) 위반의 법적 효과", "desc": "처분기준 미공표 시 처분의 위법성 여부, 공표된 처분기준에 반하는 처분과 행정의 자기구속.", "isNew": true}, {"id": "S2_2_54", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 54, "title": "청문 불출석의 효과와 청문조서의 증명력", "desc": "정당한 사유 없는 불출석 시 청문 종결 가능(제35조), 청문조서 열람·확인 및 증거가치.", "isNew": true}, {"id": "S2_2_55", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 55, "title": "의견반영의무(제27조의2·제35조의2)와 형식적 청문의 위법성", "desc": "제출 의견·청문 결과의 상당한 이유 인정 시 반영 의무, 결과 통지 및 형식적 절차 진행의 위법성.", "isNew": true}, {"id": "S2_2_56", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 56, "title": "행정상 입법예고(제41조) 위반의 법적 효과", "desc": "입법예고 생략·예고기간 미준수 시 해당 법규명령의 효력(원칙적 유효 vs 무효·취소 판례 태도).", "isNew": true}, {"id": "S2_2_57", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 57, "title": "위법한 행정조사에 기한 후속 처분의 위법성 및 조사원 교체신청", "desc": "조사원 교체신청(행정조사기본법 제19조), 위법한 현장조사 결과에 기초한 침익적 처분의 취소 여부(판례).", "isNew": true}, {"id": "S2_2_58", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 58, "title": "정보공개위원회·심의회 및 비공개사유 추가·변경 제한", "desc": "정보공개심의회 구성, 소송 중 기본적 사실관계 동일성 없는 새로운 비공개사유 추가 불가 판례.", "isNew": true}, {"id": "S2_2_59", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 59, "title": "가명정보 처리 특례(개인정보 보호법 제28조의2~7)", "desc": "통계작성·과학적 연구·공익적 기록보존 목적 동의 없는 처리, 결합전문기관 및 재식별 금지 의무.", "isNew": true}, {"id": "S2_2_60", "stage": "2차", "subject": "행정절차론", "short": "행정절차론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 60, "title": "행정기본법상 부관(제17조)·직권취소(제18조)·철회(제19조)", "desc": "수익적 처분의 직권취소·철회 시 이익형량과 손실보상 근거, 부관의 법적 한계 명문화.", "isNew": true}, {"id": "S2_3_01", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 1, "title": "행정업무운영규정의 목적과 공문서의 개념", "desc": "공문서의 정의, 전자문서 원칙, 적용범위.", "isNew": false}, {"id": "S2_3_02", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 2, "title": "공문서의 종류(제4조)", "desc": "법규문서·지시문서(훈령·지시·예규·일일명령)·공고문서·비치문서·민원문서·일반문서.", "isNew": false}, {"id": "S2_3_03", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 3, "title": "공문서의 성립 및 효력발생(제6조)", "desc": "결재권자 서명 시 성립, 도달주의 효력발생(공고문서 5일 경과, 전자문서 입력 시).", "isNew": false}, {"id": "S2_3_04", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 4, "title": "문서 작성의 일반원칙(제7조)", "desc": "한글 맞춤법·가로쓰기·아라비아숫자·연월일 표기, 항목 구분(1. → 가. → 1) → 가) → (1) → (가)).", "isNew": false}, {"id": "S2_3_05", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 5, "title": "문서의 구성(두문·본문·결문)", "desc": "행정기관명·수신, 제목·내용·붙임('끝' 표시 위치), 발신명의·기안자·결재권자·시행일자·접수정보.", "isNew": false}, {"id": "S2_3_06", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 6, "title": "기안의 방식(제8조)", "desc": "전자기안 원칙, 간이서식 기안, 일괄기안(서로 관련 있는 여러 안건), 공동기안(2개 이상 기관), 수정기안.", "isNew": false}, {"id": "S2_3_07", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 7, "title": "검토 및 협조(제9조)", "desc": "결재 전 검토, 다른 부서 관련 시 협조(동의·부동의·의견표시 방법).", "isNew": false}, {"id": "S2_3_08", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 8, "title": "결재의 종류와 효력(제10조)", "desc": "정식결재, 전결(위임전결규정·내부위임), 대결(직무대리·후열 보고), 간이결재.", "isNew": false}, {"id": "S2_3_09", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 9, "title": "문서의 등록과 시행(제11조·제12조)", "desc": "결재 직후 문서등록대장 등록, 발신방법(전자문서시스템 원칙, 정보통신망·우편·인편).", "isNew": false}, {"id": "S2_3_10", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 10, "title": "발신명의와 관인 날인(제13조·제14조)", "desc": "행정기관장 명의 원칙(보조기관·보좌기관 예외), 관인 날인·서명 생략 가능 문서(경미한 내용 등).", "isNew": false}, {"id": "S2_3_11", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 11, "title": "문서의 접수·배부 및 공람(제18조~제20조)", "desc": "문서과 접수 원칙, 배부·이송, 공람(결재권자 선람 후 관련자 공람) 및 공람 생략.", "isNew": false}, {"id": "S2_3_12", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 12, "title": "문서의 정리·보관·보존 및 대출", "desc": "완결문서 정리, 전자문서시스템 관리, 기록물관리법 연계.", "isNew": false}, {"id": "S2_3_13", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 13, "title": "관인의 종류·규격 및 관리(제32조~제40조)", "desc": "청인·직인·특수관인, 전자이미지관인 등록·재등록·폐기 및 공고.", "isNew": false}, {"id": "S2_3_14", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 14, "title": "서식의 설계와 승인(제27조~제31조)", "desc": "서식 제정 원칙(국민 편의·간소화), 서식승인권자(행정안전부장관 등), 서식 구성항목.", "isNew": false}, {"id": "S2_3_15", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 15, "title": "업무편람의 작성 및 활용(제41조~제43조)", "desc": "행정편람(기관 전반)과 직무편람(개별 직무)의 작성·수정·보완.", "isNew": false}, {"id": "S2_3_16", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 16, "title": "업무의 인계·인수(제61조)", "desc": "조직개편·인사이동 시 인계·인수서 작성, 전자적 관리, 입회자 지정.", "isNew": false}, {"id": "S2_3_17", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 17, "title": "정책실명제(제63조의3~제63조의5)", "desc": "중점관리 대상사업 선정기준, 국민신청실명제, 정책실명제 심의위원회, 공개 원칙.", "isNew": false}, {"id": "S2_3_18", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 18, "title": "행정협업의 추진과 협업과제(제47조~제51조)", "desc": "협업매칭, 협업과제 등록·관리, 협업촉진체계, 협업포인트 제도.", "isNew": false}, {"id": "S2_3_19", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 19, "title": "행정지식관리 및 지식행정(제54조~제57조)", "desc": "지식행정 활성화, 온나라지식시스템, 지식마일리지 및 포상.", "isNew": false}, {"id": "S2_3_20", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 20, "title": "영상회의의 운영(제58조)", "desc": "영상회의 우선 활용, 출장 최소화, 보안관리.", "isNew": false}, {"id": "S2_3_21", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 21, "title": "행정업무의 진단·개선 및 일하는 방식 개선(제62조~제63조의2)", "desc": "업무처리절차 간소화, 디지털 기술 활용, 불필요한 일 버리기.", "isNew": false}, {"id": "S2_3_22", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 22, "title": "행정기관의 조직·정원 및 업무 효율화", "desc": "보고사무의 정비(정기보고·수시보고 통제), 협조문서 처리기한.", "isNew": false}, {"id": "S2_3_23", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 23, "title": "정책연구관리(제49조~제53조)", "desc": "정책연구용역 심의위원회, 과제 선정·연구자 선정·결과 평가 및 공개(PRISM).", "isNew": false}, {"id": "S2_3_24", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 24, "title": "민원문서·대외문서의 특수관리", "desc": "대외비·비밀문서 취급 원칙, 문서의 위·변조 방지 조치.", "isNew": false}, {"id": "S2_3_25", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "행정업무의 운영 및 혁신에 관한 규정", "num": 25, "title": "행정혁신 추진체계 및 정부혁신 평가(제63조의6)", "desc": "행정혁신 계획 수립, 우수사례 확산, 국민 참여 혁신.", "isNew": false}, {"id": "S2_3_26", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 26, "title": "민원의 개념과 유형(법 제2조)", "desc": "일반민원(법정·질의·건의·기타민원)과 고충민원, 복합민원, 다수인관련민원의 구별.", "isNew": false}, {"id": "S2_3_27", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 27, "title": "민원 처리의 기본원칙(법 제4조·제5조)", "desc": "신속·공정·친절·적법 처리, 민원인의 권리(신속·공정 처리, 비밀보호)와 의무(협조·폭언금지).", "isNew": false}, {"id": "S2_3_28", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 28, "title": "민원 처리 담당자의 보호(법 제4조·시행령 제4조)", "desc": "최근 개정 핵심! 안전장비·녹음전화, 폭언·폭행 시 퇴거·출입제한, 권장 통화시간 설정·종료 조치, 수사·소송 비용 지원 및 전담부서 지정.", "isNew": false}, {"id": "S2_3_29", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 29, "title": "민원실의 설치·운영(법 제12조) 및 민원편람 비치", "desc": "민원실 기능, 민원처리기준표 고시(행정안전부장관) 및 통합 전자민원창구(정부24).", "isNew": false}, {"id": "S2_3_30", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 30, "title": "민원의 신청 방법(법 제8조)", "desc": "문서(전자문서 포함) 원칙, 구술·전화 신청 허용 범위, 신분확인 및 대리신청.", "isNew": false}, {"id": "S2_3_31", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 31, "title": "민원의 접수와 접수증 교부(법 제9조)", "desc": "접수 거부·보류 금지, 접수증 교부 원칙과 예외(단순질의·우편/팩스·즉시처리 등).", "isNew": false}, {"id": "S2_3_32", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 32, "title": "불필요한 서류 요구 금지 및 행정정보 공동이용(법 제10조)", "desc": "행정기관 확인 가능 서류 요구 금지, 전자정부법상 공동이용.", "isNew": false}, {"id": "S2_3_33", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 33, "title": "민원의 이송(법 제16조)", "desc": "소관 기관 아닌 경우 지체 없이 이송(문서과 경유 8근무시간 이내 등), 민원인 통지.", "isNew": false}, {"id": "S2_3_34", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 34, "title": "어디서나 민원처리제(법 제14조)", "desc": "팩스·정보통신망 활용 교부민원 처리, 접수기관과 처리기관의 업무 분담.", "isNew": false}, {"id": "S2_3_35", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 35, "title": "민원문서의 보완·취하 및 종결(법 제22조)", "desc": "상당 기간 정해 보완요구(2차 보완), 미보완 시 반려·종결, 처리 완료 전 취하·변경.", "isNew": false}, {"id": "S2_3_36", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 36, "title": "반복 및 중복 민원의 처리(법 제23조)", "desc": "정당한 사유 없이 3회 이상 반복·동일 민원 제출 시 2회 이상 결과 통지 후 종결처리(내부결재).", "isNew": false}, {"id": "S2_3_37", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 37, "title": "다수인관련민원의 처리(법 제24조)", "desc": "5세대 이상 공동이해관계, 대표자 선정(3명 이내), 신속한 현지조사 및 해소대책.", "isNew": false}, {"id": "S2_3_38", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 38, "title": "민원 처리기간의 계산(법 제19조)", "desc": "5일 이하(시간 계산·공휴일 제외) vs 6일 이상(일 단위·초일 산입·공휴일 제외), 산입 제외 기간(보완·이송·협의 등).", "isNew": false}, {"id": "S2_3_39", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 39, "title": "처리기간의 연장 및 지연 통지(시행령 제21조)", "desc": "부득이한 사유 시 1회 연장(처리기한 범위 내), 연장사유·처리예정기한 통지, 처리진행상황 통지(30일 경과 시).", "isNew": false}, {"id": "S2_3_40", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 40, "title": "민원 처리결과의 통지(법 제27조)", "desc": "문서 통지 원칙(구술·전화·문자 예외), 거부처분 시 거부이유 및 구제절차(이의신청·심판·소송) 고지.", "isNew": false}, {"id": "S2_3_41", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 41, "title": "사전심사청구제도(법 제30조)", "desc": "대규모 경제적 비용 수반 민원의 정식신청 전 약식서류 심사, 가능 통보 시 구속력(신뢰보호).", "isNew": false}, {"id": "S2_3_42", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 42, "title": "복합민원의 일괄처리(법 제31조) 및 민원실무심의회(법 제32조)", "desc": "주무부서 지정·일괄접수·관계부서 협의, 민원실무심의회 심의(생략 사유 포함).", "isNew": false}, {"id": "S2_3_43", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 43, "title": "민원후견인 제도(법 제33조)", "desc": "복합민원·취약계층 민원 안내·상담·진행상황 통지, 경험 많은 소속 공무원 지정.", "isNew": false}, {"id": "S2_3_44", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 44, "title": "민원조정위원회(법 제34조)", "desc": "설치·구성(위원장 부기관장·외부위원 포함), 심의사항 4가지(장기미해결·반복·다수인민원, 거부처분 이의신청, 법규적용 타당성 재심의, 소관 불명 등).", "isNew": false}, {"id": "S2_3_45", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 45, "title": "거부처분에 대한 이의신청(법 제35조)", "desc": "법정민원 거부처분 대상, 통지받은 날로부터 60일 이내 신청, 10일 이내 결정(10일 연장 가능), 행정심판·소송과의 관계.", "isNew": false}, {"id": "S2_3_46", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 46, "title": "고충민원의 처리(법 제25조·부패방지권익위법 연계)", "desc": "고충민원 개념, 처리기간(7일, 실지조사 시 14일), 시정권고·의견표명.", "isNew": false}, {"id": "S2_3_47", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 47, "title": "국민제안과 공무원제안(법 제42조·규정)", "desc": "제안의 개념과 비제안 사항, 채택제안 심사·실시·포상(창안등급·부상금·인사특전).", "isNew": false}, {"id": "S2_3_48", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 48, "title": "민원제도 개선 및 민원처리상황 확인·점검(법 제36조~제39조)", "desc": "매월 1회 이상 확인·점검, 민원서비스 종합평가, 민원행정 및 제도개선 기본지침.", "isNew": false}, {"id": "S2_3_49", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 49, "title": "사회적 취약계층에 대한 민원서비스(법 제13조)", "desc": "장애인·임산부·노약자·외국인 등을 위한 우선창구·수어통역·점자안내·편의제공.", "isNew": false}, {"id": "S2_3_50", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "민원 처리에 관한 법률 및 시행령", "num": 50, "title": "민원 처리 법령 종합 실무 사례", "desc": "복합민원 접수 → 보완요구·처리기간 산입 제외 → 거부처분 → 이의신청 및 민원조정위원회 심의 흐름.", "isNew": false}, {"id": "S2_3_51", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 51, "title": "기안문 작성 세부기준(날짜·시간·금액·붙임·끝 표시)", "desc": "표기 오류 사례형 대비(2027. 5. 20., 14:30, 금100,000원, 붙임 아래 끝 표시 위치·생략 기준).", "isNew": true}, {"id": "S2_3_52", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 52, "title": "문서의 수정·보완과 전자서명·행정전자서명", "desc": "문서 수정 시 수정 전 내용 보존 의무, 전자문서시스템과 행정정보시스템 연계 및 전자서명의 효력.", "isNew": true}, {"id": "S2_3_53", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 53, "title": "기록물관리법상 기록물의 분류·보존기간·폐기", "desc": "영구·준영구·30년·10년·5년·3년·1년 보존기간 기준, 기록관 이관 및 기록물평가심의회 폐기 절차.", "isNew": true}, {"id": "S2_3_54", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 54, "title": "민원 보완요구·연장·반려·종결 세부기준(시행령 제24조~제25조)", "desc": "1·2차 보완요구(10일 등 상당 기간), 민원인 보완기간 연장 요청(2회 한도), 종결처리 사유 및 통지.", "isNew": true}, {"id": "S2_3_55", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 55, "title": "고충민원 처리기간과 국민권익위원회 이첩·시정권고", "desc": "고충민원 처리기간(7일/14일/60일) 구별, 시정권고·제도개선 권고 및 처리결과 통보.", "isNew": true}, {"id": "S2_3_56", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 56, "title": "민원 1회 방문 처리제와 3단계 연계기구 비교", "desc": "민원후견인·민원실무심의회·민원조정위원회의 설치 목적·구성·역할 및 상호 연계 구조.", "isNew": true}, {"id": "S2_3_57", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 57, "title": "민원처리상황 확인·점검 및 지연·위법 처리 조치", "desc": "매월 1회 이상 처리상황 확인·점검, 정당한 사유 없는 처리지연·법령위반 시 감사부서 통보 및 시정조치.", "isNew": true}, {"id": "S2_3_58", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 58, "title": "민원 처리기간 산입 제외 기간(시행령 제20조) 총정리", "desc": "보완 소요기간, 관계기관 협의·조회 기간, 시험·검사·감정 기간, 공휴일·토요일 산입 여부 사례 계산.", "isNew": true}, {"id": "S2_3_59", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 59, "title": "행정협업 촉진과 국민참여·정책소통 체계", "desc": "협업과제 발굴·등록·성과공유, 협업책임관 지정, 국민참여 플랫폼을 통한 정책소통.", "isNew": true}, {"id": "S2_3_60", "stage": "2차", "subject": "사무관리론", "short": "사무관리론", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 60, "title": "사무관리론 단골 비교 약술형 총정리", "desc": "전결 vs 대결, 일괄기안 vs 공동기안, 행정편람 vs 직무편람, 민원실무심의회 vs 민원조정위원회 정밀 비교.", "isNew": true}, {"id": "S2_4_01", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 1, "title": "행정심판의 의의·존재이유 및 종류(제5조)", "desc": "취소심판·무효등확인심판·의무이행심판의 개념과 청구취지 작성법.", "isNew": false}, {"id": "S2_4_02", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 2, "title": "행정심판의 대상(처분과 부작위)", "desc": "처분성 판단(거부처분 신청권, 사실행위, 일반처분), 부작위 성립요건(신청·상당기간·법률상 의무).", "isNew": false}, {"id": "S2_4_03", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 3, "title": "행정심판위원회(제6조~제9조)", "desc": "중앙행정심판위원회(권익위 소속)·시도행정심판위원회 관할, 구성, 위원의 신분보장.", "isNew": false}, {"id": "S2_4_04", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 4, "title": "위원의 제척·기피·회피(제10조)", "desc": "제척사유 6가지, 기피신청(의결 전까지·위원장 결정), 회피(위원장 허가).", "isNew": false}, {"id": "S2_4_05", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 5, "title": "청구인적격과 법률상 이익(제13조)", "desc": "취소·무효등확인·의무이행심판별 청구인적격, 처분 효력소멸 후 권익구제 이익(가중제재규정).", "isNew": false}, {"id": "S2_4_06", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 6, "title": "피청구인적격과 피청구인 경정(제17조)", "desc": "처분청 원칙(권한 승계·위임 시), 피청구인 잘못 지정 시 직권/신청 경정(소급효).", "isNew": false}, {"id": "S2_4_07", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 7, "title": "선정대표자·지위승계·대리인·국선대리인(제15조~제18조의2)", "desc": "다수 청구인 3명 이내 선정, 대리인 자격(변호사·배우자·직계존비속 등, 행정사는 대리 불가·서류작성 제출대행), 국선대리인 지원 요건.", "isNew": false}, {"id": "S2_4_08", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 8, "title": "심판참가(제20조~제22조)", "desc": "이해관계인 참가(신청·요구), 행정심판위원회 허가, 참가인의 지위(독립 공격방어방법).", "isNew": false}, {"id": "S2_4_09", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 9, "title": "심판청구기간(제27조)", "desc": "주관적 기간(처분 안 날 90일, 천재지변 등 정당사유 시 소멸 후 14일), 객관적 기간(있은 날 180일, 정당한 사유 예외), 무효등확인·부작위 의무이행심판 적용 배제.", "isNew": false}, {"id": "S2_4_10", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 10, "title": "고지제도와 불고지·오고지의 효과(제58조·제27조)", "desc": "직권고지·신청고지, 처분청 잘못 고지(이송·최초 제출일 기준), 기간 길게 고지(그 기간 내), 불고지(180일 적용), 고지의무 위반의 처분 위법성 여부(판례 부정).", "isNew": false}, {"id": "S2_4_11", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 11, "title": "심판청구서 제출·보정·청구변경·취하(제23조~제42조)", "desc": "피청구인 또는 위원회 제출(10일 내 답변서 송부), 보정명령(불응 시 각하), 청구의 기초 동일 범위 내 변경, 재결 전 취하.", "isNew": false}, {"id": "S2_4_12", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 12, "title": "집행정지(제30조)", "desc": "직권/신청 결정, 적극적 요건(중대한 손해·긴급성)과 소극적 요건(공공복리 중대 영향 없음), 거부처분 집행정지 불가, 결정 취소.", "isNew": false}, {"id": "S2_4_13", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 13, "title": "임시처분(제31조)", "desc": "행정소송에 없는 특유제도, 위법·부당이 상당히 의심되는 경우, 집행정지로 목적 달성 가능 시 보충성 배제.", "isNew": false}, {"id": "S2_4_14", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 14, "title": "행정심판의 심리원칙(제36조~제40조)", "desc": "직권심리주의, 서면심리 원칙(구술심리 신청 가능), 비공개 원칙, 불고불리 원칙, 불이익변경금지 원칙(제47조).", "isNew": false}, {"id": "S2_4_15", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 15, "title": "조정제도(제43조의2)", "desc": "당사자 동의 요건, 신속·공정 해결, 조정서 작성 시 재결 효력과 동일, 공공복리 저해 시 배제.", "isNew": false}, {"id": "S2_4_16", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 16, "title": "재결의 종류(제43조)", "desc": "각하·기각·인용재결(취소·변경·변경명령, 무효등확인, 처분·처분명령), 재결기간(60일, 30일 연장).", "isNew": false}, {"id": "S2_4_17", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 17, "title": "사정재결(제44조)", "desc": "청구 이유 있으나 인용이 공공복리에 크게 위배 시 기각, 주문에 위법·부당 명시, 상당한 구제방법 명할 수 있음, 무효등확인심판 적용 배제.", "isNew": false}, {"id": "S2_4_18", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 18, "title": "재결의 효력 — 기속력(제49조)", "desc": "반복금지효, 재처분의무(거부·절차위법 취소재결, 의무이행 처분명령재결), 원상회복의무.", "isNew": false}, {"id": "S2_4_19", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 19, "title": "직접처분(제50조)과 간접강제(제50조의2)", "desc": "직접처분(의무이행심판 처분명령재결 불이행 시), 간접강제(거부처분 취소·무효·의무이행재결 불이행 시 배상금 명함).", "isNew": false}, {"id": "S2_4_20", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 20, "title": "재심판청구의 금지(제51조)와 전자정보처리조직(제52조)", "desc": "동일 처분 재청구 불가, 온라인 행정심판(행정심판허브).", "isNew": false}, {"id": "S2_4_21", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 21, "title": "행정심판 사례형(1) — 제재처분 취소심판", "desc": "영업정지·면허취소 처분의 절차하자(사전통지 누락) + 재량권 일탈·남용(비례원칙) + 집행정지.", "isNew": false}, {"id": "S2_4_22", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정심판법 및 행정심판 사례", "num": 22, "title": "행정심판 사례형(2) — 거부처분·부작위 의무이행심판", "desc": "건축허가·정보공개 거부/부작위에 대한 의무이행심판 + 임시처분 + 간접강제·직접처분.", "isNew": false}, {"id": "S2_4_23", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 23, "title": "비송사건의 의의와 특질", "desc": "소송사건과의 구별(합목적성·간이신속성·직권탐지주의·비공개·기판력 부정).", "isNew": false}, {"id": "S2_4_24", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 24, "title": "비송사건의 관할(제2조~제4조)", "desc": "토지관할(주소지·거소지·최후주소지), 우선관할(최초 신청 법원), 지정관할(직근 상급법원), 관할법원 이송.", "isNew": false}, {"id": "S2_4_25", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 25, "title": "법관의 제척·기피(제5조)", "desc": "민사소송법 준용, 회피 규정 적용 여부(학설 대립·조문상 제척·기피만 명시), 직권조사 사항.", "isNew": false}, {"id": "S2_4_26", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 26, "title": "비송사건의 신청·진술 및 취하(제6조~제9조)", "desc": "서면 또는 말(조서 작성), 대리인 자격, 신청 취하의 자유(재판 전까지).", "isNew": false}, {"id": "S2_4_27", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 27, "title": "직권탐지주의와 증거조사(제11조)", "desc": "법원의 직권 사실탐지 및 필요 증거조사(민소법 준용), 변론주의 배제, 촉탁.", "isNew": false}, {"id": "S2_4_28", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 28, "title": "심문의 비공개와 조서(제13조·제14조)", "desc": "비공개 원칙(상당 인정 시 방청 허가), 조서 작성(임의적·필요적).", "isNew": false}, {"id": "S2_4_29", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 29, "title": "검사의 관여(제15조)", "desc": "공익 대표자로서 의견 진술·심문 참여·사건 통지 수령.", "isNew": false}, {"id": "S2_4_30", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 30, "title": "재판의 방식과 고지·효력발생(제17조·제18조)", "desc": "결정 방식(이유 기재 불요 원칙), 적당한 방법으로 고지, 고지받은 때 효력발생.", "isNew": false}, {"id": "S2_4_31", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 31, "title": "재판의 취소와 변경(제19조)", "desc": "위법·부당 인정 시 직권 취소·변경 가능(기판력 없음), 예외(신청에 의해서만 재판할 경우 각하 시, 즉시항고 대상 재판).", "isNew": false}, {"id": "S2_4_32", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 32, "title": "항고와 재항고(제20조~제23조)", "desc": "통상항고(기간 제한 없음·집행정지 효력 없음) vs 즉시항고(1주일·집행정지 효력), 항고권자(권리 침해당한 자).", "isNew": false}, {"id": "S2_4_33", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 33, "title": "비용의 부담과 재판(제24조~제28조)", "desc": "신청인 부담 원칙(검사 신청 시 국고), 특별한 사유 시 타인 부담, 독립 불복 불가.", "isNew": false}, {"id": "S2_4_34", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 34, "title": "과태료 재판(제247조~제250조)", "desc": "관할(당사자 주소지 지방법원), 정식재판(이유 붙인 결정·검사 의견·당사자 진술·즉시항고), 약식재판(이의신청 1주일 내 → 효력 상실·정식재판).", "isNew": false}, {"id": "S2_4_35", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 35, "title": "민사비송 — 법인 관련 사건(제32조~제36조)", "desc": "임시이사·특별대리인 선임, 법인 해산·청산 감독, 청산인 선임·해임, 검사인 선임.", "isNew": false}, {"id": "S2_4_36", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 36, "title": "민사비송 — 재산관리 및 신탁 사건", "desc": "부재자 재산관리인 선임·개임·담보제공·보수지급, 신탁관리인 선임.", "isNew": false}, {"id": "S2_4_37", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "비송사건절차법", "num": 37, "title": "민사비송 — 재판상 대위 및 보존·공탁 사건", "desc": "채권자대위권의 재판상 대위 허가 신청(이행기 전), 공탁소 지정·보관인 선임.", "isNew": false}, {"id": "S2_4_38", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 38, "title": "행정사의 종류와 업무범위(제2조)", "desc": "일반·기술(해사)·외국어번역행정사, 7가지 고유업무(서류작성·번역·제출대행·인가/허가/면허 신청 대리·사실조사 확인·상담/자문).", "isNew": false}, {"id": "S2_4_39", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 39, "title": "행정사 업무의 한계와 타 자격사 관계", "desc": "다른 법률에 의하여 제한된 업무 배제(변호사법·법무사법·공인중개사법 등과의 경계, 행정심판 대리 불가·청구서 작성/제출대행 가능).", "isNew": false}, {"id": "S2_4_40", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 40, "title": "행정사의 자격요건과 결격사유(제4조~제6조)", "desc": "피성년/피한정후견인, 파산선고 미복권, 금고 이상 형(집행종료 3년·집행유예 기간+1년), 자격취소 후 3년 등.", "isNew": false}, {"id": "S2_4_41", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 41, "title": "자격시험·면제 및 실무교육(제8조~제9조·제25조)", "desc": "공무원 경력자에 대한 1차·2차 일부 면제 기준, 업무신고 전 실무교육 이수 의무(대한행정사회 실시).", "isNew": false}, {"id": "S2_4_42", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 42, "title": "행정사 업무신고 및 사무소 설치(제10조~제15조)", "desc": "시·군·구청장에게 신고(신고확인증 발급), 1인 1사무소 원칙, 휴업·폐업 신고, 합동사무소(3명 이상).", "isNew": false}, {"id": "S2_4_43", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 43, "title": "행정사법인(제19조의2~제19조의15)", "desc": "설립요건(3명 이상, 자본금 등), 인가권자(행정안전부장관), 사원의 책임, 정관·등기·해산, 분사무소 설치.", "isNew": false}, {"id": "S2_4_44", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 44, "title": "행정사의 의무(제20조~제23조)", "desc": "성실의무, 위임인 확인·증명서 발급, 비밀엄수 의무(퇴직 후 포함), 업무처리부 작성·보존(3년), 보수 및 영수증 교부.", "isNew": false}, {"id": "S2_4_45", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 45, "title": "행정사의 금지행위(제22조)", "desc": "명의대여 금지, 사건 알선·유치 행위(대가 제공), 이중사무소, 업무범위 일탈, 품위손상 행위.", "isNew": false}, {"id": "S2_4_46", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 46, "title": "감독 및 행정처분(제29조~제31조)", "desc": "보고·검사권(행안부장관·지자체장), 자격취소(필요적 사유: 거짓 취득·결격사유·명의대여·업무정지 중 업무 등), 업무정지(6개월 이내).", "isNew": false}, {"id": "S2_4_47", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 47, "title": "청문 절차 및 처분 기준(제31조)", "desc": "자격취소 시 필수 청문 실시, 행정처분의 가중·감경 기준(시행규칙).", "isNew": false}, {"id": "S2_4_48", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 48, "title": "대한행정사회(제26조~제28조)", "desc": "법정 단일 단체(법인), 가입 의무, 업무(품위유지·실무교육·분쟁조정·제도연구), 감독(행안부장관).", "isNew": false}, {"id": "S2_4_49", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 49, "title": "벌칙 및 과태료(제36조~제38조)", "desc": "무자격 업무·명의대여(3년 이하 징역/3천만원 이하 벌금), 비밀누설·금지행위(1년 이하/1천만원 이하), 신고 의무 위반 과태료.", "isNew": false}, {"id": "S2_4_50", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "행정사법", "num": 50, "title": "행정사법 실무 통합 사례", "desc": "합동사무소·행정사법인 운영 중 명의대여·업무범위 일탈·업무처리부 미작성 시 제재처분(청문·자격취소·벌칙) 검토.", "isNew": false}, {"id": "S2_4_51", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 51, "title": "특별행정심판(제4조)과 행정심판전치주의", "desc": "국세심판·소청심사·토지수용 이의재결 등 특별행정심판의 특례, 일반행정심판법의 보충적 적용.", "isNew": true}, {"id": "S2_4_52", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 52, "title": "청구인의 지위승계(제16조)와 선정대표자 권한 제한(제15조)", "desc": "상속·합병(신고) vs 권리양수(허가) 지위승계 구별, 선정대표자의 심판청구 취하 시 특별수권 요건.", "isNew": true}, {"id": "S2_4_53", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 53, "title": "심판청구서 제출처·답변서 송부 및 피청구인의 자체 시정", "desc": "피청구인 경유 제출 시 10일 이내 위원회 송부(제24조), 피청구인의 직권 취소·변경(자체 시정)과 소익.", "isNew": true}, {"id": "S2_4_54", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 54, "title": "행정심판 증거조사(제36조)와 자료열람·복사청구권(제37조)", "desc": "위원회의 직권 증거조사·자료제출요구·현장검증·감정, 당사자의 증거제출 및 열람·복사청구권.", "isNew": true}, {"id": "S2_4_55", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 55, "title": "재결의 송달·효력발생 및 재결의 경정(제48조)", "desc": "도달주의(청구인에게 등본 송달 시 효력발생), 피청구인에 대한 기속력 발생 시점, 명백한 오기 경정.", "isNew": true}, {"id": "S2_4_56", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 56, "title": "불합리한 법령 등의 개선권고(행정심판법 제59조)", "desc": "중앙행정심판위원회의 법령·제도 개선 시정조치 요청권(행정소송에 없는 행정심판 특유 기능).", "isNew": true}, {"id": "S2_4_57", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 57, "title": "비송사건절차법상 상사비송사건 핵심", "desc": "회사 해산명령, 임시주주총회 소집허가, 검사인 선임, 청산인 선임·해임 등 상법 연계 핵심 조문.", "isNew": true}, {"id": "S2_4_58", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 58, "title": "비송사건절차법상 민사소송법 준용 규정 총정리", "desc": "제8조(기일·기간), 제10조(소명), 제12조(사실탐지·증거조사), 제18조(고지) 등 준용·배제 구별.", "isNew": true}, {"id": "S2_4_59", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 59, "title": "행정사법상 신고의무(이전·휴업·폐업·재개업)와 겸직 제한", "desc": "공무원 등 겸직 금지, 사무소 이전·휴업·폐업·재개업 신고 기한 및 미신고 시 과태료·행정처분.", "isNew": true}, {"id": "S2_4_60", "stage": "2차", "subject": "행정사실무법", "short": "행정사실무법", "section": "필수 보강 심화 주제 (고득점 핵심)", "num": 60, "title": "행정사 실무 서류 작성론(청구취지·청구이유·사실확인증명서)", "desc": "진정서·탄원서·내용증명·행정심판청구서(청구취지/이유)·사실확인증명서의 필수 기재사항과 작성 요령.", "isNew": true}];
+const TOTAL_COUNT = TOPICS.length;
+const S1_COUNT = TOPICS.filter(t => t.stage === '1차').length;
+const S2_COUNT = TOPICS.filter(t => t.stage === '2차').length;
+
+const STORAGE_KEY = 'admin_exam_15th_350_v1';
+const DAILY_KEY = 'admin_exam_15th_daily_v2';
+const THEME_KEY = 'admin_exam_15th_theme_v4';
+const MOCK_KEY = 'admin_exam_15th_mock_v6';
+const LOG_KEY = 'admin_exam_15th_dailylog_v6';
+
+const ROUTINE_ITEMS = [
+  { key: 'r1', label: '05:30~07:00 제1차 핵심 주제 회독 (매일 6주제 · OX 판별)' },
+  { key: 'r2', label: '09:00~12:30 제2차 목차·사례 정리 (논술 1문 · 약술 3문)' },
+  { key: 'r3', label: '매일 30분 백지 목차·두문자 인출 훈련 (Blank-Outline Drill)' },
+  { key: 'r4', label: '취약 주제(★) 및 모의고사 오답·미보완 사항 복습' },
+  { key: 'r5', label: '개정 법령·핵심 판례·필수 숫자 암기 점검' }
+];
+
+const MOCK_SUBJECTS = {
+  '1차': ['민법총칙', '행정법', '행정학개론'],
+  '2차': ['민법계약', '행정절차론', '사무관리론', '행정사실무법']
+};
+
+let state = loadJSON(STORAGE_KEY, {});
+let mockData = loadMockData();
+let dailyLogs = loadJSON(LOG_KEY, {});
+
+let activeView = 'topics';
+let mockTab = '1차';
+let actionFilter = 'open';
+let currentStage = 'ALL';
+let currentSubject = 'ALL';
+let maskMode = false;
+let dailyMode = false;
+let dailyIds = loadDailyIds();
+let revealedSet = new Set();
+let openEditors = new Set();
+let selectedIds = new Set();
+let singlePrintTargetId = null;
+let focusIndex = -1;
+let focusMasked = false;
+
+let timerSeconds = 180;
+let timerDefault = 180;
+let timerInterval = null;
+
+function todayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { console.error(e); }
+}
+
+function createEmptyMockData() {
+  const obj = { '1차': [], '2차': [] };
+  for (let i = 1; i <= 12; i++) {
+    obj['1차'].push({ round: i, date: '', scores: { '민법총칙': '', '행정법': '', '행정학개론': '' }, weakPoint: '', actionPlan: '', fixStatus: 'todo' });
+    obj['2차'].push({ round: i, date: '', scores: { '민법계약': '', '행정절차론': '', '사무관리론': '', '행정사실무법': '' }, weakPoint: '', actionPlan: '', fixStatus: 'todo' });
+  }
+  return obj;
+}
+
+function loadMockData() {
+  const saved = loadJSON(MOCK_KEY, null);
+  const base = createEmptyMockData();
+  if (!saved) return base;
+  ['1차', '2차'].forEach(st => {
+    if (Array.isArray(saved[st])) {
+      for (let i = 0; i < 12; i++) {
+        if (saved[st][i]) {
+          base[st][i] = Object.assign(base[st][i], saved[st][i]);
+          base[st][i].scores = Object.assign(createEmptyMockData()[st][i].scores, saved[st][i].scores || {});
+        }
+      }
+    }
+  });
+  return base;
+}
+
+function saveState() { saveJSON(STORAGE_KEY, state); }
+function saveMockData() { saveJSON(MOCK_KEY, mockData); }
+function saveDailyLogs() { saveJSON(LOG_KEY, dailyLogs); }
+
+function initDDay() {
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const d1 = new Date('2027-05-29T00:00:00');
+  const d2 = new Date('2027-10-02T00:00:00');
+  const diff1 = Math.ceil((d1 - now) / 86400000);
+  const diff2 = Math.ceil((d2 - now) / 86400000);
+  document.getElementById('dday1').textContent = diff1 >= 0 ? `D-${diff1}` : `D+${Math.abs(diff1)}`;
+  document.getElementById('dday2').textContent = diff2 >= 0 ? `D-${diff2}` : `D+${Math.abs(diff2)}`;
+}
+
+function setTheme(name) {
+  document.documentElement.setAttribute('data-theme', name);
+  localStorage.setItem(THEME_KEY, name);
+  ['paper', 'white', 'dark'].forEach(t => {
+    const el = document.getElementById('th_' + t);
+    if (el) el.classList.toggle('active', t === name);
+  });
+}
+
+function switchView(viewName) {
+  activeView = viewName;
+  ['topics', 'progress', 'mock'].forEach(v => {
+    document.getElementById('view_' + v).classList.toggle('active', v === viewName);
+    document.getElementById('vbtn_' + v).classList.toggle('active', v === viewName);
+  });
+  if (viewName === 'topics') renderList();
+  else if (viewName === 'progress') renderProgressView();
+  else if (viewName === 'mock') renderMockView();
+}
+
+function getItemState(id) {
+  if (!state[id]) {
+    state[id] = { status: 'todo', rounds: 0, weak: false, acronym: '', keywords: '', outline: '', precedent: '', studyContent: '', memo: '' };
+  } else {
+    ['acronym', 'keywords', 'outline', 'precedent', 'studyContent', 'memo'].forEach(k => {
+      if (state[id][k] === undefined) state[id][k] = '';
+    });
+  }
+  return state[id];
+}
+
+function hasAnyNote(st) {
+  return Boolean(
+    (st.acronym && st.acronym.trim()) ||
+    (st.keywords && st.keywords.trim()) ||
+    (st.outline && st.outline.trim()) ||
+    (st.precedent && st.precedent.trim()) ||
+    (st.studyContent && st.studyContent.trim()) ||
+    (st.memo && st.memo.trim())
+  );
+}
+
+function loadDailyIds() {
+  try {
+    const raw = localStorage.getItem(DAILY_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj.date === todayStr() && Array.isArray(obj.ids) && obj.ids.length > 0) return obj.ids;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function generateDailySet(forceNew = false) {
+  const today = todayStr();
+  if (!forceNew && dailyIds.length > 0) return;
+  const subjects1 = ['민법총칙', '행정법', '행정학개론'];
+  const subjects2 = ['민법계약', '행정절차론', '사무관리론', '행정사실무법'];
+  const picked = [];
+  const pickFrom = (shortName, count) => {
+    const pool = TOPICS.filter(t => t.short === shortName);
+    const scored = pool.map(t => {
+      const st = getItemState(t.id);
+      let prio = 0;
+      if (st.weak) prio += 100;
+      if (st.status === 'review') prio += 60;
+      else if (st.status === 'todo') prio += 40;
+      prio += Math.max(0, 20 - st.rounds * 4);
+      prio += Math.random() * 25;
+      return { id: t.id, prio };
+    }).sort((a, b) => b.prio - a.prio);
+    scored.slice(0, count).forEach(x => picked.push(x.id));
+  };
+  subjects1.forEach(s => pickFrom(s, 6));
+  subjects2.forEach(s => pickFrom(s, 1));
+  dailyIds = picked;
+  localStorage.setItem(DAILY_KEY, JSON.stringify({ date: today, ids: dailyIds }));
+  if (dailyMode) renderList();
+}
+
+function toggleDailyMode() {
+  dailyMode = !dailyMode;
+  if (dailyMode && dailyIds.length === 0) generateDailySet(true);
+  document.getElementById('btnDailyToggle').classList.toggle('active', dailyMode);
+  document.getElementById('dailyBanner').classList.toggle('show', dailyMode);
+  renderList();
+}
+
+function toggleMaskMode() {
+  maskMode = !maskMode;
+  revealedSet.clear();
+  const btn = document.getElementById('btnMaskToggle');
+  btn.textContent = maskMode ? '백지암기: ON' : '백지암기: OFF';
+  btn.classList.toggle('active', maskMode);
+  document.getElementById('maskBanner').classList.toggle('show', maskMode);
+  renderList();
+}
+
+function revealAllMasked() {
+  getFilteredTopics().forEach(t => revealedSet.add(t.id));
+  renderList();
+}
+
+function selectFilter(stage, subject) {
+  currentStage = stage;
+  currentSubject = subject;
+  if (dailyMode) {
+    dailyMode = false;
+    document.getElementById('btnDailyToggle').classList.remove('active');
+    document.getElementById('dailyBanner').classList.remove('show');
+  }
+  switchView('topics');
+}
+
+function resetFilters() {
+  currentStage = 'ALL';
+  currentSubject = 'ALL';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('statusFilter').value = 'ALL';
+  if (dailyMode) toggleDailyMode();
+  renderList();
+}
+
+function toggleSelect(id) {
+  if (selectedIds.has(id)) selectedIds.delete(id);
+  else selectedIds.add(id);
+  renderList();
+}
+function selectAllVisible() { getFilteredTopics().forEach(t => selectedIds.add(t.id)); renderList(); }
+function clearSelection() { selectedIds.clear(); renderList(); }
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebarNav() {
+  const countDone = (fn) => TOPICS.filter(t => fn(t) && getItemState(t.id).status === 'done').length;
+  document.getElementById('stageSeg').innerHTML = [
+    { label: '전체', st: 'ALL' },
+    { label: '1차(180)', st: '1차' },
+    { label: '2차(240)', st: '2차' }
+  ].map(x => `
+    <button class="stage-pill ${activeView==='topics' && currentStage===x.st && currentSubject==='ALL' ? 'active' : ''}" onclick="selectFilter('${x.st}','ALL')">${x.label}</button>
+  `).join('');
+
+  document.getElementById('navS1').innerHTML = ['민법총칙', '행정법', '행정학개론'].map(s => `
+    <button class="nav-item ${activeView==='topics' && currentSubject===s ? 'active' : ''}" onclick="selectFilter('1차','${s}')">
+      <span>${s}</span><span class="nav-count">${countDone(t=>t.short===s)}/60</span>
+    </button>
+  `).join('');
+
+  document.getElementById('navS2').innerHTML = ['민법계약', '행정절차론', '사무관리론', '행정사실무법'].map(s => `
+    <button class="nav-item ${activeView==='topics' && currentSubject===s ? 'active' : ''}" onclick="selectFilter('2차','${s}')">
+      <span>${s}</span><span class="nav-count">${countDone(t=>t.short===s)}/60</span>
+    </button>
+  `).join('');
+}
+
+function renderDashboard() {
+  const dash = document.getElementById('dashboard');
+  let doneAll = 0, weakAll = 0, s1Done = 0, s2Done = 0, notedAll = 0;
+  TOPICS.forEach(t => {
+    const st = getItemState(t.id);
+    if (st.status === 'done') { doneAll++; if (t.stage === '1차') s1Done++; else s2Done++; }
+    if (st.weak) weakAll++;
+    if (hasAnyNote(st)) notedAll++;
+  });
+  const pctAll = Math.round((doneAll / TOTAL_COUNT) * 100);
+  const pct1 = Math.round((s1Done / S1_COUNT) * 100);
+  const pct2 = Math.round((s2Done / S2_COUNT) * 100);
+
+  dash.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-lbl">전체 완성도</div>
+      <div class="stat-val">${pctAll}% <span style="font-size:0.78rem;color:var(--muted)">(${doneAll}/${TOTAL_COUNT})</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pctAll}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">제1차 완료</div>
+      <div class="stat-val">${s1Done} <span style="font-size:0.78rem;color:var(--muted)">/ ${S1_COUNT} (${pct1}%)</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct1}%; background:var(--blue)"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">제2차 완료</div>
+      <div class="stat-val">${s2Done} <span style="font-size:0.78rem;color:var(--muted)">/ ${S2_COUNT} (${pct2}%)</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct2}%; background:var(--green)"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">단권화 정리 · 취약</div>
+      <div class="stat-val">${notedAll} <span style="font-size:0.78rem;color:var(--muted)">주제 정리</span></div>
+      <div class="stat-sub">취약(★): <strong style="color:var(--red)">${weakAll}개</strong></div>
+    </div>
+  `;
+}
+
+function getFilteredTopics() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const sf = document.getElementById('statusFilter').value;
+  return TOPICS.filter(t => {
+    if (dailyMode && !dailyIds.includes(t.id)) return false;
+    if (currentStage !== 'ALL' && t.stage !== currentStage) return false;
+    if (currentSubject !== 'ALL' && t.short !== currentSubject) return false;
+
+    const st = getItemState(t.id);
+    if (sf === 'new' && !t.isNew) return false;
+    if (sf === 'todo' && st.status !== 'todo') return false;
+    if (sf === 'review' && st.status !== 'review') return false;
+    if (sf === 'done' && st.status !== 'done') return false;
+    if (sf === 'weak' && !st.weak) return false;
+    if (sf === 'memo' && !hasAnyNote(st)) return false;
+    if (sf === 'selected' && !selectedIds.has(t.id)) return false;
+
+    if (q) {
+      const hay = `${t.subject} ${t.short} ${t.section} ${t.title} ${t.desc} ${st.acronym} ${st.keywords} ${st.outline} ${st.precedent} ${st.studyContent} ${st.memo}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function buildNotesPreviewHTML(st) {
+  const blocks = [];
+  if (st.acronym.trim()) blocks.push(`<div class="note-chip-box"><span class="note-chip-label lbl-acronym">두문자</span><div class="note-chip-val">${escapeHtml(st.acronym)}</div></div>`);
+  if (st.keywords.trim()) blocks.push(`<div class="note-chip-box"><span class="note-chip-label lbl-keywords">핵심어 · 조문</span><div class="note-chip-val">${escapeHtml(st.keywords)}</div></div>`);
+  if (st.outline.trim()) blocks.push(`<div class="note-chip-box"><span class="note-chip-label lbl-outline">목차</span><div class="note-chip-val">${escapeHtml(st.outline)}</div></div>`);
+  if (st.precedent.trim()) blocks.push(`<div class="note-chip-box"><span class="note-chip-label lbl-precedent">판례</span><div class="note-chip-val">${escapeHtml(st.precedent)}</div></div>`);
+  if (st.studyContent.trim()) blocks.push(`<div class="note-chip-box full-row"><span class="note-chip-label lbl-study">공부한 내용 (전체 정리)</span><div class="note-chip-val">${escapeHtml(st.studyContent)}</div></div>`);
+  if (st.memo.trim()) blocks.push(`<div class="note-chip-box full-row"><span class="note-chip-label lbl-memo">기타 메모</span><div class="note-chip-val">${escapeHtml(st.memo)}</div></div>`);
+  return blocks.length ? `<div class="notes-preview">${blocks.join('')}</div>` : '';
+}
+
+function renderList() {
+  renderDashboard();
+  renderSidebarNav();
+  const list = getFilteredTopics();
+
+  const heading = dailyMode
+    ? '오늘의 데일리 드릴 (22개)'
+    : (currentSubject !== 'ALL' ? `${currentStage} · ${currentSubject} (60개)` : (currentStage === 'ALL' ? '전체 핵심 주제 (420개)' : `제${currentStage} 전체 주제`));
+  document.getElementById('viewHeading').textContent = heading;
+  document.getElementById('countInfo').textContent = `표시 중: ${list.length}개`;
+  document.getElementById('selectedInfo').textContent = `선택됨: ${selectedIds.size}개`;
+
+  const container = document.getElementById('topicList');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state">조건에 해당하는 주제가 없습니다. 검색어나 필터를 조정해 보세요.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((t, idx) => {
+    const st = getItemState(t.id);
+    const statusLabel = st.status === 'done' ? '암기완료' : (st.status === 'review' ? '복습필요' : '미학습');
+    const statusClass = st.status === 'done' ? 'done' : (st.status === 'review' ? 'review' : '');
+    const isMasked = maskMode && !revealedSet.has(t.id);
+    const noted = hasAnyNote(st);
+    const isOpen = openEditors.has(t.id);
+    const isSel = selectedIds.has(t.id);
+
+    return `
+      <article class="topic-card ${t.isNew ? 'is-new' : ''} status-${st.status} ${isSel ? 'is-selected' : ''}" id="card_${t.id}">
+        <div class="card-top">
+          <div class="card-head-left">
+            <input type="checkbox" class="topic-check" ${isSel ? 'checked' : ''} onchange="toggleSelect('${t.id}')" aria-label="주제 선택">
+            <div class="card-title-wrap">
+              <div class="badges">
+                <span class="badge ${t.stage === '1차' ? 's1' : 's2'}">${t.stage} · ${t.short}</span>
+                <span class="badge">${escapeHtml(t.section)}</span>
+                ${t.isNew ? `<span class="badge new-tag">보강</span>` : ''}
+              </div>
+              <h3 class="topic-title">${t.num}. ${escapeHtml(t.title)}</h3>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="pill-btn ${statusClass}" onclick="cycleStatus('${t.id}')">${statusLabel}</button>
+            <button class="pill-btn" onclick="incRound('${t.id}')">${st.rounds}회독</button>
+            <button class="pill-btn ${st.weak ? 'weak-on' : ''}" onclick="toggleWeak('${t.id}')">${st.weak ? '★' : '☆'}</button>
+            <button class="pill-btn ${noted ? 'has-note' : ''}" onclick="toggleEditor('${t.id}')">${isOpen ? '닫기' : (noted ? '정리●' : '정리입력')}</button>
+            <button class="pill-btn print-one" onclick="openPrintSingle('${t.id}')">개별출력</button>
+            <button class="pill-btn focus-btn" onclick="openFocusAt(${idx})">집중</button>
+          </div>
+        </div>
+        ${isMasked
+          ? `<div class="desc-box masked" onclick="revealOne('${t.id}')">터치하여 출제포인트 · 두문자 · 목차 · 판례 · 공부내용 확인</div>`
+          : `<div class="desc-box">${escapeHtml(t.desc)}</div>${buildNotesPreviewHTML(st)}`
+        }
+        <div class="memo-editor ${isOpen ? 'open' : ''}" id="editor_${t.id}">
+          <div class="memo-grid">
+            <div class="memo-field">
+              <label>두문자 (암기코드)</label>
+              <input type="text" placeholder="예: 공·법·현·포" value="${escapeHtml(st.acronym)}" oninput="updateField('${t.id}','acronym',this.value)">
+            </div>
+            <div class="memo-field">
+              <label>핵심어 · 조문</label>
+              <input type="text" placeholder="예: 제548조, 직접효과설" value="${escapeHtml(st.keywords)}" oninput="updateField('${t.id}','keywords',this.value)">
+            </div>
+            <div class="memo-field">
+              <label>목차 (답안 구조)</label>
+              <textarea placeholder="Ⅰ. 의의&#10;Ⅱ. 요건&#10;Ⅲ. 효과" oninput="updateField('${t.id}','outline',this.value)">${escapeHtml(st.outline)}</textarea>
+            </div>
+            <div class="memo-field">
+              <label>판례 (핵심 판시)</label>
+              <textarea placeholder="대판 2000다12345 — ..." oninput="updateField('${t.id}','precedent',this.value)">${escapeHtml(st.precedent)}</textarea>
+            </div>
+            <div class="memo-field full">
+              <label>공부한 내용 (전체 정리 · 서술형/사례 답안·이론 요약)</label>
+              <textarea class="study-tall" placeholder="이 주제에 대해 공부한 전체 내용을 자유롭게 정리하세요..." oninput="updateField('${t.id}','studyContent',this.value)">${escapeHtml(st.studyContent)}</textarea>
+            </div>
+            <div class="memo-field full">
+              <label>기타 메모</label>
+              <textarea style="min-height:48px" placeholder="실수 포인트, 개정법령 주의사항..." oninput="updateField('${t.id}','memo',this.value)">${escapeHtml(st.memo)}</textarea>
+            </div>
+          </div>
+          <div class="memo-editor-foot">
+            <span>입력 즉시 자동 저장됩니다.</span>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-btn accent" onclick="openPrintSingle('${t.id}')">이 주제만 출력</button>
+              <button class="mini-btn navy" onclick="toggleEditor('${t.id}')">저장 후 닫기</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function updateField(id, field, val) {
+  const st = getItemState(id);
+  st[field] = val;
+  saveState();
+  renderDashboard();
+}
+function toggleEditor(id) { if (openEditors.has(id)) openEditors.delete(id); else openEditors.add(id); renderList(); }
+function cycleStatus(id) {
+  const st = getItemState(id);
+  st.status = st.status === 'todo' ? 'review' : (st.status === 'review' ? 'done' : 'todo');
+  saveState(); renderList(); if (focusIndex >= 0) renderFocusModal();
+}
+function incRound(id) {
+  const st = getItemState(id);
+  st.rounds = (st.rounds + 1) % 10;
+  if (st.rounds >= 3 && st.status === 'todo') st.status = 'done';
+  saveState(); renderList(); if (focusIndex >= 0) renderFocusModal();
+}
+function toggleWeak(id) {
+  const st = getItemState(id);
+  st.weak = !st.weak;
+  saveState(); renderList(); if (focusIndex >= 0) renderFocusModal();
+}
+function revealOne(id) { revealedSet.add(id); renderList(); }
+
+/* ==================== VIEW 2: 학습현황 & 일일 체크 ==================== */
+function getDailyLog(dateKey) {
+  if (!dailyLogs[dateKey]) {
+    dailyLogs[dateKey] = { checks: {}, memo: '' };
+  }
+  return dailyLogs[dateKey];
+}
+
+function toggleRoutine(key) {
+  const dk = document.getElementById('logDateInput').value || todayStr();
+  const log = getDailyLog(dk);
+  log.checks[key] = !log.checks[key];
+  saveDailyLogs();
+  renderProgressView();
+}
+
+function saveDailyMemo(val) {
+  const dk = document.getElementById('logDateInput').value || todayStr();
+  const log = getDailyLog(dk);
+  log.memo = val;
+  saveDailyLogs();
+}
+
+function calcStreak() {
+  let streak = 0;
+  const d = new Date();
+  for (let i = 0; i < 365; i++) {
+    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const log = dailyLogs[k];
+    const doneCnt = log ? Object.values(log.checks || {}).filter(Boolean).length : 0;
+    if (doneCnt > 0) {
+      streak++;
+    } else if (i > 0) {
+      break;
+    }
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+function renderProgressView() {
+  renderSidebarNav();
+  const dateInput = document.getElementById('logDateInput');
+  if (!dateInput.value) dateInput.value = todayStr();
+  const dk = dateInput.value;
+  const log = getDailyLog(dk);
+
+  let doneAll = 0, reviewAll = 0, weakAll = 0, notedAll = 0, totalRounds = 0;
+  TOPICS.forEach(t => {
+    const st = getItemState(t.id);
+    if (st.status === 'done') doneAll++;
+    else if (st.status === 'review') reviewAll++;
+    if (st.weak) weakAll++;
+    if (hasAnyNote(st)) notedAll++;
+    totalRounds += (st.rounds || 0);
+  });
+  const avgRounds = (totalRounds / TOTAL_COUNT).toFixed(2);
+  const streak = calcStreak();
+  const totalCheckDays = Object.values(dailyLogs).filter(l => Object.values(l.checks || {}).some(Boolean)).length;
+
+  document.getElementById('progDash').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-lbl">전체 진도율 (420)</div>
+      <div class="stat-val">${Math.round(doneAll/TOTAL_COUNT*100)}% <span style="font-size:0.78rem;color:var(--muted)">(${doneAll} 완료)</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${Math.round(doneAll/TOTAL_COUNT*100)}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">평균 회독수 · 단권화</div>
+      <div class="stat-val">${avgRounds}회 <span style="font-size:0.78rem;color:var(--muted)">/ 정리 ${notedAll}개</span></div>
+      <div class="stat-sub">복습필요 ${reviewAll}개 · 취약(★) ${weakAll}개</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">연속 학습일 (Streak)</div>
+      <div class="stat-val" style="color:var(--green)">${streak}일</div>
+      <div class="stat-sub">누적 출석·체크일: ${totalCheckDays}일</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">모의고사 응시 · 미보완</div>
+      <div class="stat-val">${countTakenMocks()} / 24회</div>
+      <div class="stat-sub">미보완 과제: <strong style="color:var(--red)">${countOpenActions()}건</strong></div>
+    </div>
+  `;
+
+  document.getElementById('streakBadge').textContent = `연속 ${streak}일 학습 중`;
+  document.getElementById('routineList').innerHTML = ROUTINE_ITEMS.map(item => {
+    const chk = Boolean(log.checks[item.key]);
+    return `
+      <label class="routine-item ${chk ? 'checked' : ''}">
+        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleRoutine('${item.key}')">
+        <span>${item.label}</span>
+      </label>
+    `;
+  }).join('');
+  document.getElementById('dailyMemoInput').value = log.memo || '';
+
+  // 14-day strip
+  const stripHtml = [];
+  const base = new Date();
+  for (let i = 13; i >= 0; i--) {
+    const dt = new Date(base);
+    dt.setDate(base.getDate() - i);
+    const k = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    const l = dailyLogs[k];
+    const cnt = l ? Object.values(l.checks || {}).filter(Boolean).length : 0;
+    const cls = cnt >= 4 ? 'lv2' : (cnt >= 1 ? 'lv1' : '');
+    stripHtml.push(`<div class="day-dot ${cls}" onclick="document.getElementById('logDateInput').value='${k}'; renderProgressView();" style="cursor:pointer;">${dt.getMonth()+1}/${dt.getDate()}<br>${cnt}/5</div>`);
+  }
+  document.getElementById('streakStrip').innerHTML = stripHtml.join('');
+
+  // 7 Subjects Table
+  const subs = [
+    { st: '1차', short: '민법총칙' }, { st: '1차', short: '행정법' }, { st: '1차', short: '행정학개론' },
+    { st: '2차', short: '민법계약' }, { st: '2차', short: '행정절차론' }, { st: '2차', short: '사무관리론' }, { st: '2차', short: '행정사실무법' }
+  ];
+  const rows = subs.map(s => {
+    const items = TOPICS.filter(t => t.short === s.short);
+    let dn = 0, rv = 0, td = 0, wk = 0, nt = 0, rd = 0;
+    items.forEach(t => {
+      const x = getItemState(t.id);
+      if (x.status === 'done') dn++;
+      else if (x.status === 'review') rv++;
+      else td++;
+      if (x.weak) wk++;
+      if (hasAnyNote(x)) nt++;
+      rd += (x.rounds || 0);
+    });
+    const pct = Math.round((dn / items.length) * 100);
+    return `
+      <tr class="clickable" onclick="selectFilter('${s.st}','${s.short}')">
+        <td><span class="badge ${s.st==='1차'?'s1':'s2'}">${s.st}</span></td>
+        <td class="left">${s.short}</td>
+        <td><strong>${dn}</strong> / ${items.length}</td>
+        <td>${rv}</td>
+        <td>${td}</td>
+        <td style="color:var(--red); font-weight:700;">${wk}</td>
+        <td>${nt}</td>
+        <td>${(rd / items.length).toFixed(1)}회</td>
+        <td style="min-width:110px;">
+          <div style="font-size:0.75rem; font-weight:800;">${pct}%</div>
+          <div class="prog-track" style="margin-top:3px;"><div class="prog-fill" style="width:${pct}%; background:${s.st==='1차'?'var(--blue)':'var(--green)'}"></div></div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('subjectProgTable').innerHTML = `
+    <thead>
+      <tr><th>구분</th><th style="text-align:left;">과목명</th><th>암기완료</th><th>복습필요</th><th>미학습</th><th>취약(★)</th><th>단권화</th><th>평균회독</th><th>달성률</th></tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  `;
+
+  // Weak & Review summary
+  const weakItems = TOPICS.filter(t => { const x = getItemState(t.id); return x.weak || x.status === 'review'; });
+  const wEl = document.getElementById('weakSummaryList');
+  if (weakItems.length === 0) {
+    wEl.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:8px 0;">현재 취약(★) 또는 복습필요로 표시된 주제가 없습니다.</div>`;
+  } else {
+    wEl.innerHTML = `<div style="display:flex; flex-wrap:wrap; gap:7px;">` + weakItems.slice(0, 40).map(t => {
+      const x = getItemState(t.id);
+      return `<button class="pill-btn ${x.weak ? 'weak-on' : 'review'}" onclick="jumpToTopic('${t.stage}','${t.short}','${t.title}')">${x.weak ? '★ ' : ''}${t.short} #${t.num} ${escapeHtml(t.title)}</button>`;
+    }).join('') + `</div>`;
+  }
+}
+
+function jumpToTopic(stage, shortName, title) {
+  currentStage = stage;
+  currentSubject = shortName;
+  document.getElementById('searchInput').value = title;
+  document.getElementById('statusFilter').value = 'ALL';
+  switchView('topics');
+}
+
+/* ==================== VIEW 3: 12회차 모의고사 관리 ==================== */
+function setMockTab(tab) {
+  mockTab = tab;
+  ['1', '2', 'actions'].forEach(k => {
+    const target = k === '1' ? '1차' : (k === '2' ? '2차' : 'actions');
+    document.getElementById('mtab_' + k).classList.toggle('active', mockTab === target);
+  });
+  renderMockView();
+}
+
+function evalMockRound(stage, item) {
+  const subs = MOCK_SUBJECTS[stage];
+  const vals = subs.map(s => item.scores[s]).filter(v => v !== '' && v !== null && !isNaN(Number(v))).map(Number);
+  if (vals.length === 0) return { taken: false, avg: null, status: 'none', hasLow: false };
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const hasLow = vals.some(v => v < 40);
+  const fullTaken = vals.length === subs.length;
+  let status = 'fail';
+  if (hasLow) status = 'fail_low';
+  else if (avg >= 60 && fullTaken) status = 'pass';
+  return { taken: true, avg: Number(avg.toFixed(1)), status, hasLow };
+}
+
+function countTakenMocks() {
+  let c = 0;
+  ['1차', '2차'].forEach(st => mockData[st].forEach(r => { if (evalMockRound(st, r).taken) c++; }));
+  return c;
+}
+
+function countOpenActions() {
+  let c = 0;
+  ['1차', '2차'].forEach(st => mockData[st].forEach(r => {
+    if (((r.actionPlan && r.actionPlan.trim()) || (r.weakPoint && r.weakPoint.trim())) && r.fixStatus !== 'done') c++;
+  }));
+  return c;
+}
+
+function updateMockScore(stage, idx, subj, val) {
+  const cleaned = val === '' ? '' : Math.max(0, Math.min(100, Number(val)));
+  mockData[stage][idx].scores[subj] = cleaned;
+  saveMockData();
+  renderMockView();
+}
+
+function updateMockField(stage, idx, field, val) {
+  mockData[stage][idx][field] = val;
+  saveMockData();
+  if (field === 'date') renderMockView();
+  else renderMockDashOnly();
+}
+
+function cycleMockFixStatus(stage, idx) {
+  const cur = mockData[stage][idx].fixStatus || 'todo';
+  mockData[stage][idx].fixStatus = cur === 'todo' ? 'doing' : (cur === 'doing' ? 'done' : 'todo');
+  saveMockData();
+  renderMockView();
+}
+
+function renderMockDashOnly() {
+  const stage = mockTab === '2차' ? '2차' : '1차';
+  const list = mockData[stage];
+  const evals = list.map(r => evalMockRound(stage, r)).filter(e => e.taken);
+  const passCnt = evals.filter(e => e.status === 'pass').length;
+  const overallAvg = evals.length ? (evals.reduce((a, b) => a + b.avg, 0) / evals.length).toFixed(1) : '-';
+  const maxAvg = evals.length ? Math.max(...evals.map(e => e.avg)).toFixed(1) : '-';
+  const minAvg = evals.length ? Math.min(...evals.map(e => e.avg)).toFixed(1) : '-';
+  const openAct = countOpenActions();
+
+  document.getElementById('mockDash').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-lbl">${stage} 응시 현황</div>
+      <div class="stat-val">${evals.length} <span style="font-size:0.78rem;color:var(--muted)">/ 12회</span></div>
+      <div class="stat-sub">합격선(60점·과락무) 통과: <strong style="color:var(--green)">${passCnt}회</strong></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">${stage} 누적 평균</div>
+      <div class="stat-val" style="color:${overallAvg!=='-' && Number(overallAvg)>=60 ? 'var(--green)' : 'var(--navy)'}">${overallAvg}점</div>
+      <div class="stat-sub">합격 기준 60.0점 대비 ${overallAvg==='-' ? '-' : ((Number(overallAvg)-60)>=0?'+':'')+(Number(overallAvg)-60).toFixed(1)+'점'}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">최고 / 최저 평균</div>
+      <div class="stat-val">${maxAvg} <span style="font-size:0.85rem;color:var(--muted)">/ ${minAvg}</span></div>
+      <div class="stat-sub">12회차 성적 변동폭</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">전체 미보완 사항</div>
+      <div class="stat-val" style="color:var(--red)">${openAct}건</div>
+      <div class="stat-sub">보완완료 전 집중 체크 대상</div>
+    </div>
+  `;
+}
+
+function buildMockChartSVG(stage) {
+  const W = 720, H = 170, padL = 36, padR = 16, padT = 16, padB = 26;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const xFor = (i) => padL + (i / 11) * cw;
+  const yFor = (v) => padT + (1 - v / 100) * ch;
+
+  let pts = [];
+  let dots = '';
+  mockData[stage].forEach((r, i) => {
+    const ev = evalMockRound(stage, r);
+    if (ev.taken) {
+      const x = xFor(i), y = yFor(ev.avg);
+      pts.push(`${x},${y}`);
+      const col = ev.status === 'pass' ? '#16A34A' : '#DC2626';
+      dots += `<circle cx="${x}" cy="${y}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+      dots += `<text x="${x}" y="${y - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${ev.avg}</text>`;
+    }
+  });
+
+  let xLabels = '';
+  for (let i = 0; i < 12; i++) {
+    xLabels += `<text x="${xFor(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748B">${i+1}회</text>`;
+  }
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:185px; display:block;">
+      <line x1="${padL}" y1="${yFor(60)}" x2="${W-padR}" y2="${yFor(60)}" stroke="#16A34A" stroke-dasharray="4,4" stroke-width="1.3"/>
+      <text x="${padL-4}" y="${yFor(60)+3}" text-anchor="end" font-size="9.5" fill="#16A34A" font-weight="700">60</text>
+      <line x1="${padL}" y1="${yFor(40)}" x2="${W-padR}" y2="${yFor(40)}" stroke="#DC2626" stroke-dasharray="3,3" stroke-width="1"/>
+      <text x="${padL-4}" y="${yFor(40)+3}" text-anchor="end" font-size="9.5" fill="#DC2626" font-weight="700">40</text>
+      <line x1="${padL}" y1="${yFor(100)}" x2="${W-padR}" y2="${yFor(100)}" stroke="#CBD5E1" stroke-width="0.7"/>
+      <text x="${padL-4}" y="${yFor(100)+3}" text-anchor="end" font-size="9" fill="#94A3B8">100</text>
+      <line x1="${padL}" y1="${yFor(0)}" x2="${W-padR}" y2="${yFor(0)}" stroke="#CBD5E1" stroke-width="0.8"/>
+      ${pts.length > 1 ? `<polyline fill="none" stroke="#1B365D" stroke-width="2.4" points="${pts.join(' ')}"/>` : ''}
+      ${dots}
+      ${xLabels}
+    </svg>
+  `;
+}
+
+function renderMockView() {
+  renderSidebarNav();
+  renderMockDashOnly();
+  const wrap = document.getElementById('mockMainContent');
+
+  if (mockTab === 'actions') {
+    const allItems = [];
+    ['1차', '2차'].forEach(st => {
+      mockData[st].forEach((r, idx) => {
+        if ((r.weakPoint && r.weakPoint.trim()) || (r.actionPlan && r.actionPlan.trim())) {
+          allItems.push({ stage: st, idx, r, ev: evalMockRound(st, r) });
+        }
+      });
+    });
+    const filtered = allItems.filter(x => actionFilter === 'all' ? true : (actionFilter === 'done' ? x.r.fixStatus === 'done' : x.r.fixStatus !== 'done'));
+
+    wrap.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <h3>1차·2차 모의고사 보완사항 통합 관리 (${filtered.length}건)</h3>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn ${actionFilter==='open'?'active':''}" onclick="actionFilter='open'; renderMockView();">미보완·진행중</button>
+            <button class="mini-btn ${actionFilter==='done'?'active':''}" onclick="actionFilter='done'; renderMockView();">보완완료</button>
+            <button class="mini-btn ${actionFilter==='all'?'active':''}" onclick="actionFilter='all'; renderMockView();">전체</button>
+          </div>
+        </div>
+        ${filtered.length === 0
+          ? `<div class="empty-state">해당 조건의 보완사항이 없습니다. 각 회차 모의고사에서 취약 단원과 보완사항을 입력하면 이곳에 자동 집계됩니다.</div>`
+          : filtered.map(x => {
+              const fLbl = x.r.fixStatus === 'done' ? '보완완료' : (x.r.fixStatus === 'doing' ? '보완중' : '미보완');
+              const fCls = x.r.fixStatus === 'done' ? 'done' : (x.r.fixStatus === 'doing' ? 'review' : 'weak-on');
+              return `
+                <div class="mock-round-card ${x.ev.status==='pass'?'st-pass':(x.ev.taken?'st-fail':'')}">
+                  <div class="mock-round-head">
+                    <div>
+                      <span class="badge ${x.stage==='1차'?'s1':'s2'}">${x.stage} 제${x.r.round}회</span>
+                      ${x.r.date ? `<span class="badge">${x.r.date}</span>` : ''}
+                      ${x.ev.taken ? `<span class="badge ${x.ev.status==='pass'?'pass':'fail'}">평균 ${x.ev.avg}점</span>` : ''}
+                    </div>
+                    <button class="pill-btn ${fCls}" onclick="cycleMockFixStatus('${x.stage}',${x.idx})">${fLbl}</button>
+                  </div>
+                  <div class="mock-notes-grid">
+                    <div><label>취약 단원 · 오답 원인</label><div class="desc-box" style="margin-top:0;">${escapeHtml(x.r.weakPoint || '-')}</div></div>
+                    <div><label>보완사항 (Action Plan)</label><div class="desc-box" style="margin-top:0;">${escapeHtml(x.r.actionPlan || '-')}</div></div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+        }
+      </section>
+    `;
+    return;
+  }
+
+  const stage = mockTab;
+  const subs = MOCK_SUBJECTS[stage];
+
+  // Subject averages
+  const subCardsHtml = subs.map(s => {
+    const vals = mockData[stage].map(r => r.scores[s]).filter(v => v !== '' && v !== null && !isNaN(Number(v))).map(Number);
+    const avg = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '-';
+    const lowCnt = vals.filter(v => v < 40).length;
+    const isWarn = avg !== '-' && (Number(avg) < 60 || lowCnt > 0);
+    return `
+      <div class="mock-sub-card ${isWarn ? 'warn-card' : ''}">
+        <div class="stat-lbl">${s} (${vals.length}회)</div>
+        <div class="stat-val" style="font-size:1.18rem;">${avg}${avg==='-'?'':'점'}</div>
+        <div class="stat-sub">${lowCnt > 0 ? `과락 ${lowCnt}회 발생 · 집중 보완` : (isWarn ? '60점 미만 · 보완 필요' : (vals.length ? '안정권 유지' : '미응시'))}</div>
+      </div>
+    `;
+  }).join('');
+
+  const roundsHtml = mockData[stage].map((r, idx) => {
+    const ev = evalMockRound(stage, r);
+    const stBadge = !ev.taken
+      ? `<span class="badge">미응시</span>`
+      : (ev.status === 'pass'
+          ? `<span class="badge pass">합격 · 평균 ${ev.avg}점</span>`
+          : (ev.status === 'fail_low'
+              ? `<span class="badge fail">과락 포함 · 평균 ${ev.avg}점</span>`
+              : `<span class="badge warn">평균 미달 · ${ev.avg}점</span>`));
+    const fLbl = r.fixStatus === 'done' ? '보완완료' : (r.fixStatus === 'doing' ? '보완중' : '미보완');
+    const fCls = r.fixStatus === 'done' ? 'done' : (r.fixStatus === 'doing' ? 'review' : 'weak-on');
+
+    return `
+      <div class="mock-round-card ${ev.status==='pass'?'st-pass':(ev.taken?'st-fail':'')}">
+        <div class="mock-round-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:1rem;">${stage} 제${r.round}회 모의고사</strong>
+            ${stBadge}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <input type="date" value="${r.date || ''}" class="status-select" style="min-height:32px; padding:4px 8px; font-size:0.78rem;" onchange="updateMockField('${stage}',${idx},'date',this.value)">
+            <button class="pill-btn ${fCls}" style="min-height:32px;" onclick="cycleMockFixStatus('${stage}',${idx})">${fLbl}</button>
+          </div>
+        </div>
+        <div class="mock-scores-grid">
+          ${subs.map(s => {
+            const val = r.scores[s];
+            const isLow = val !== '' && Number(val) < 40;
+            return `
+              <div class="score-box">
+                <label>${s} (100점)</label>
+                <input type="number" min="0" max="100" step="0.5" placeholder="점수 입력" class="${isLow ? 'low-score' : ''}" value="${val === '' ? '' : val}" onchange="updateMockScore('${stage}',${idx},'${s}',this.value)">
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="mock-notes-grid">
+          <div>
+            <label>취약 단원 · 오답 원인</label>
+            <textarea placeholder="예: 제548조 제3자 보호 누락, 시간 부족으로 약술 3번 미완결..." oninput="updateMockField('${stage}',${idx},'weakPoint',this.value)">${escapeHtml(r.weakPoint)}</textarea>
+          </div>
+          <div>
+            <label>보완사항 (Action Plan)</label>
+            <textarea placeholder="예: 담보책임 비교표 3회 백지 인출, 2차 50분 타임어택 재훈련..." oninput="updateMockField('${stage}',${idx},'actionPlan',this.value)">${escapeHtml(r.actionPlan)}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  wrap.innerHTML = `
+    <section class="panel-card">
+      <div class="panel-head"><h3>${stage} 12회차 평균 성적 추이 (초록 점선: 60점 합격선 / 빨강 점선: 40점 과락선)</h3></div>
+      <div class="chart-wrap">${buildMockChartSVG(stage)}</div>
+    </section>
+    <div class="mock-sub-grid">${subCardsHtml}</div>
+    ${roundsHtml}
+  `;
+}
+
+/* ==================== FOCUS MODAL ==================== */
+function openFocusCurrentFirst() {
+  const list = getFilteredTopics();
+  if (list.length === 0) { alert('표시할 주제가 없습니다.'); return; }
+  openFocusAt(0);
+}
+function openFocusAt(idx) {
+  focusIndex = idx;
+  focusMasked = maskMode;
+  document.getElementById('focusModal').classList.add('open');
+  renderFocusModal();
+}
+function closeFocusModal() {
+  focusIndex = -1;
+  document.getElementById('focusModal').classList.remove('open');
+  renderList();
+}
+function moveFocus(delta) {
+  const list = getFilteredTopics();
+  if (list.length === 0) return;
+  focusIndex = (focusIndex + delta + list.length) % list.length;
+  focusMasked = maskMode;
+  renderFocusModal();
+}
+function renderFocusModal() {
+  const list = getFilteredTopics();
+  if (focusIndex < 0 || focusIndex >= list.length) { closeFocusModal(); return; }
+  const t = list[focusIndex];
+  const st = getItemState(t.id);
+  const statusLabel = st.status === 'done' ? '암기완료' : (st.status === 'review' ? '복습필요' : '미학습');
+  const statusClass = st.status === 'done' ? 'done' : (st.status === 'review' ? 'review' : '');
+
+  document.getElementById('focusContent').innerHTML = `
+    <div class="focus-head">
+      <div>
+        <div class="badges" style="margin-bottom:4px;">
+          <span class="badge ${t.stage === '1차' ? 's1' : 's2'}">${t.stage} · ${t.short}</span>
+          <span class="badge">${escapeHtml(t.section)}</span>
+          <span class="badge">${focusIndex + 1} / ${list.length}</span>
+        </div>
+        <h2 class="focus-title">${t.num}. ${escapeHtml(t.title)}</h2>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn print-one" onclick="openPrintSingle('${t.id}')">개별출력</button>
+        <button class="q-btn" style="min-height:34px;" onclick="closeFocusModal()">닫기</button>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:11px;">
+      <button class="pill-btn ${statusClass}" onclick="cycleStatus('${t.id}')">${statusLabel}</button>
+      <button class="pill-btn" onclick="incRound('${t.id}')">${st.rounds}회독</button>
+      <button class="pill-btn ${st.weak ? 'weak-on' : ''}" onclick="toggleWeak('${t.id}')">${st.weak ? '★ 취약' : '☆ 취약'}</button>
+      <button class="pill-btn" onclick="focusMasked=!focusMasked; renderFocusModal();">${focusMasked ? '정답 보기' : '정답 가리기'}</button>
+    </div>
+    ${focusMasked
+      ? `<div class="desc-box masked" onclick="focusMasked=false; renderFocusModal();">머릿속으로 두문자·목차·핵심어·판례·공부내용을 인출한 뒤 터치하세요</div>`
+      : `<div class="desc-box" style="font-size:0.94rem; margin-bottom:11px;">${escapeHtml(t.desc)}</div>`
+    }
+    <div class="memo-grid" style="margin-top:10px;">
+      <div class="memo-field"><label>두문자 (암기코드)</label><input type="text" value="${escapeHtml(st.acronym)}" oninput="updateField('${t.id}','acronym',this.value)"></div>
+      <div class="memo-field"><label>핵심어 · 조문</label><input type="text" value="${escapeHtml(st.keywords)}" oninput="updateField('${t.id}','keywords',this.value)"></div>
+      <div class="memo-field"><label>목차 (답안 구조)</label><textarea style="min-height:95px;" oninput="updateField('${t.id}','outline',this.value)">${escapeHtml(st.outline)}</textarea></div>
+      <div class="memo-field"><label>판례 (핵심 판시)</label><textarea style="min-height:95px;" oninput="updateField('${t.id}','precedent',this.value)">${escapeHtml(st.precedent)}</textarea></div>
+      <div class="memo-field full"><label>공부한 내용 (전체 정리)</label><textarea class="study-tall" oninput="updateField('${t.id}','studyContent',this.value)">${escapeHtml(st.studyContent)}</textarea></div>
+      <div class="memo-field full"><label>기타 메모</label><textarea style="min-height:48px;" oninput="updateField('${t.id}','memo',this.value)">${escapeHtml(st.memo)}</textarea></div>
+    </div>
+    <div class="focus-nav">
+      <button class="q-btn" onclick="moveFocus(-1)">이전 주제</button>
+      <span style="font-size:0.8rem; color:var(--muted);">실시간 자동 저장</span>
+      <button class="q-btn primary" onclick="moveFocus(1)">다음 주제</button>
+    </div>
+  `;
+}
+
+/* ==================== A4 PRINT ENGINES ==================== */
+function openPrintSingle(id) { singlePrintTargetId = id; openPrintModal('single'); }
+
+function openPrintModal(presetScope) {
+  const cur = getFilteredTopics();
+  const noted = TOPICS.filter(t => hasAnyNote(getItemState(t.id)));
+  const weak = TOPICS.filter(t => getItemState(t.id).weak);
+
+  document.getElementById('pCntSelected').textContent = selectedIds.size;
+  document.getElementById('pCntCurrent').textContent = cur.length;
+  document.getElementById('pCntNoted').textContent = noted.length;
+  document.getElementById('pCntWeak').textContent = weak.length;
+  document.getElementById('pCntAll').textContent = TOTAL_COUNT;
+
+  const lblSingle = document.getElementById('lblScopeSingle');
+  if (presetScope === 'single' && singlePrintTargetId) {
+    const t = TOPICS.find(x => x.id === singlePrintTargetId);
+    lblSingle.style.display = 'inline-flex';
+    document.getElementById('pSingleTitle').textContent = t ? `${t.short} ${t.num}. ${t.title}` : '1개';
+  } else {
+    singlePrintTargetId = null;
+    lblSingle.style.display = 'none';
+  }
+
+  const targetVal = presetScope || (selectedIds.size > 0 ? 'selected' : 'current');
+  const radio = document.querySelector(`input[name="pScope"][value="${targetVal}"]`);
+  if (radio) radio.checked = true;
+  document.getElementById('printModal').classList.add('open');
+}
+
+function closePrintModal() { document.getElementById('printModal').classList.remove('open'); }
+
+function executePrint() {
+  const scope = document.querySelector('input[name="pScope"]:checked').value;
+  const showDesc = document.getElementById('chkDesc').checked;
+  const showAcronym = document.getElementById('chkAcronym').checked;
+  const showKeywords = document.getElementById('chkKeywords').checked;
+  const showOutline = document.getElementById('chkOutline').checked;
+  const showPrecedent = document.getElementById('chkPrecedent').checked;
+  const showStudy = document.getElementById('chkStudy').checked;
+  const showMemo = document.getElementById('chkMemo').checked;
+  const showBlanks = document.getElementById('chkBlankSlots').checked;
+
+  let list = [];
+  let scopeTitle = '핵심 주제 단권화 노트';
+  if (scope === 'single' && singlePrintTargetId) {
+    const one = TOPICS.find(t => t.id === singlePrintTargetId);
+    if (one) list = [one];
+    scopeTitle = '개별 주제 집중 정리 노트';
+  } else if (scope === 'selected') {
+    list = TOPICS.filter(t => selectedIds.has(t.id));
+    scopeTitle = '선택 주제 맞춤 단권화 노트';
+  } else if (scope === 'current') {
+    list = getFilteredTopics();
+    scopeTitle = '현재 화면 목록 단권화 노트';
+  } else if (scope === 'noted') {
+    list = TOPICS.filter(t => hasAnyNote(getItemState(t.id)));
+    scopeTitle = '공부내용·메모 작성 주제 단권화 노트';
+  } else if (scope === 'weak') {
+    list = TOPICS.filter(t => getItemState(t.id).weak);
+    scopeTitle = '취약(★) 주제 집중 암기장';
+  } else if (scope === 'all') {
+    list = TOPICS.slice();
+    scopeTitle = '전체 420 핵심 주제 단권화 총정리';
+  }
+
+  if (list.length === 0) { alert('선택한 조건에 출력할 주제가 없습니다.'); return; }
+
+  const cardsHtml = list.map(t => {
+    const st = getItemState(t.id);
+    const rows = [];
+    const pushRow = (label, val, blankClass, allowBreak) => {
+      if (val && val.trim()) rows.push(`<tr class="${allowBreak ? 'allow-break' : ''}"><th>${label}</th><td>${escapeHtml(val)}</td></tr>`);
+      else if (showBlanks) rows.push(`<tr><th>${label}</th><td><div class="${blankClass}"></div></td></tr>`);
+    };
+    if (showAcronym) pushRow('두문자', st.acronym, 'p-blank-line', false);
+    if (showKeywords) pushRow('핵심어·조문', st.keywords, 'p-blank-line', false);
+    if (showOutline) pushRow('목차', st.outline, 'p-blank-tall', true);
+    if (showPrecedent) pushRow('판례', st.precedent, 'p-blank-tall', true);
+    if (showStudy) pushRow('공부한 내용', st.studyContent, 'p-blank-study', true);
+    if (showMemo) pushRow('기타 메모', st.memo, 'p-blank-line', false);
+
+    return `
+      <div class="p-card">
+        <div class="p-card-head">
+          <div class="p-card-title">${t.num}. ${escapeHtml(t.title)} ${st.weak ? '★' : ''}</div>
+          <div class="p-card-tag">${t.stage} · ${t.short} | ${escapeHtml(t.section)} (${st.rounds}회독)</div>
+        </div>
+        ${showDesc ? `<div class="p-desc">${escapeHtml(t.desc)}</div>` : ''}
+        ${rows.length > 0 ? `<table class="p-table">${rows.join('')}</table>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('printArea').innerHTML = `
+    <div class="print-header">
+      <h1>2027 제15회 일반행정사 — ${scopeTitle}</h1>
+      <div class="p-meta">총 ${list.length}개 주제 · 출력일 ${todayStr()}</div>
+    </div>
+    ${cardsHtml}
+  `;
+  closePrintModal();
+  setTimeout(() => window.print(), 120);
+}
+
+function printProgressReport() {
+  const subs = [
+    { st: '1차', short: '민법총칙' }, { st: '1차', short: '행정법' }, { st: '1차', short: '행정학개론' },
+    { st: '2차', short: '민법계약' }, { st: '2차', short: '행정절차론' }, { st: '2차', short: '사무관리론' }, { st: '2차', short: '행정사실무법' }
+  ];
+  const rows = subs.map(s => {
+    const items = TOPICS.filter(t => t.short === s.short);
+    let dn = 0, rv = 0, wk = 0, nt = 0, rd = 0;
+    items.forEach(t => {
+      const x = getItemState(t.id);
+      if (x.status === 'done') dn++;
+      else if (x.status === 'review') rv++;
+      if (x.weak) wk++;
+      if (hasAnyNote(x)) nt++;
+      rd += (x.rounds || 0);
+    });
+    return `<tr><td>${s.st}</td><td class="left">${s.short}</td><td>${dn}/${items.length} (${Math.round(dn/items.length*100)}%)</td><td>${rv}</td><td>${wk}</td><td>${nt}</td><td>${(rd/items.length).toFixed(1)}회</td></tr>`;
+  }).join('');
+
+  document.getElementById('printArea').innerHTML = `
+    <div class="print-header">
+      <h1>2027 제15회 일반행정사 — 과목별 학습상황 종합 보고서</h1>
+      <div class="p-meta">출력일 ${todayStr()} · 연속 학습 ${calcStreak()}일</div>
+    </div>
+    <table class="p-table p-center-tbl">
+      <thead><tr><th>구분</th><th>과목명</th><th>암기완료</th><th>복습필요</th><th>취약(★)</th><th>단권화</th><th>평균회독</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  setTimeout(() => window.print(), 120);
+}
+
+function printMockReport() {
+  const buildStageTbl = (st) => {
+    const subs = MOCK_SUBJECTS[st];
+    const rows = mockData[st].map(r => {
+      const ev = evalMockRound(st, r);
+      const fLbl = r.fixStatus === 'done' ? '완료' : (r.fixStatus === 'doing' ? '진행중' : '미보완');
+      return `
+        <tr>
+          <td>${r.round}회</td>
+          <td>${r.date || '-'}</td>
+          ${subs.map(s => `<td>${r.scores[s] === '' ? '-' : r.scores[s]}</td>`).join('')}
+          <td><strong>${ev.taken ? ev.avg : '-'}</strong></td>
+          <td>${!ev.taken ? '-' : (ev.status==='pass' ? '합격' : (ev.status==='fail_low' ? '과락' : '미달'))}</td>
+          <td class="left">${escapeHtml(r.weakPoint || '')}</td>
+          <td class="left">${escapeHtml(r.actionPlan || '')}</td>
+          <td>${(r.weakPoint || r.actionPlan) ? fLbl : '-'}</td>
+        </tr>
+      `;
+    }).join('');
+    return `
+      <h3 style="margin:12px 0 6px; font-size:10.5pt; color:#16263E;">■ ${st} 모의고사 12회차 성적 및 보완사항</h3>
+      <table class="p-table p-center-tbl">
+        <thead><tr><th>회차</th><th>응시일</th>${subs.map(s=>`<th>${s}</th>`).join('')}<th>평균</th><th>판정</th><th>취약단원·오답원인</th><th>보완사항</th><th>상태</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  };
+
+  document.getElementById('printArea').innerHTML = `
+    <div class="print-header">
+      <h1>2027 제15회 일반행정사 — 12회차 모의고사 성적 및 보완사항 관리표</h1>
+      <div class="p-meta">출력일 ${todayStr()} · 응시 ${countTakenMocks()}/24회 · 미보완 ${countOpenActions()}건</div>
+    </div>
+    ${buildStageTbl('1차')}
+    ${buildStageTbl('2차')}
+  `;
+  setTimeout(() => window.print(), 120);
+}
+
+/* ==================== TIMER & JSON SYNC ==================== */
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  const el = document.getElementById('timerDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('urgent', timerSeconds <= 30 && timerSeconds > 0);
+}
+function setTimer(mins) { stopTimer(); timerDefault = mins * 60; timerSeconds = timerDefault; updateTimerDisplay(); }
+function toggleTimer() {
+  if (timerInterval) { stopTimer(); }
+  else {
+    if (timerSeconds <= 0) timerSeconds = timerDefault;
+    document.getElementById('btnTimerStart').textContent = '정지';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) { stopTimer(); playBeep(); alert('설정한 학습 시간이 종료되었습니다!'); }
+    }, 1000);
+  }
+}
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } document.getElementById('btnTimerStart').textContent = '시작'; }
+function resetTimer() { stopTimer(); timerSeconds = timerDefault; updateTimerDisplay(); }
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.35);
+  } catch (e) {}
+}
+
+function exportJSON() {
+  const payload = {
+    app: '2027_15th_admin_exam_420_v6',
+    exportedAt: new Date().toISOString(),
+    state: state,
+    mockData: mockData,
+    dailyLogs: dailyLogs
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `행정사420_통합백업_${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.state && typeof parsed.state === 'object') {
+        state = parsed.state;
+        saveState();
+        if (parsed.mockData) { mockData = parsed.mockData; saveMockData(); }
+        if (parsed.dailyLogs) { dailyLogs = parsed.dailyLogs; saveDailyLogs(); }
+        switchView(activeView);
+        alert('420 주제 단권화, 학습현황 체크, 12회차 모의고사 데이터를 모두 복원했습니다.');
+      } else { alert('올바른 백업 JSON 파일이 아닙니다.'); }
+    } catch (err) { alert('JSON 파일을 읽는 중 오류가 발생했습니다.'); }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// Init
+setTheme(localStorage.getItem(THEME_KEY) || 'paper');
+initDDay();
+updateTimerDisplay();
+renderList();
+</script>
+</body>
+</html>
